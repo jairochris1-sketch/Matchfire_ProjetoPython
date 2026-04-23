@@ -1,0 +1,23 @@
+# Environments
+venv/
+env/
+.env
+
+# Python caching
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Banco de Dados
+*.sqlite3
+*.db
+alembic.ini
+
+# IDEs
+.vscode/
+.idea/
+
+# OS
+.DS_Store

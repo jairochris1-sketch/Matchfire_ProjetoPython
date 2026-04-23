@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic
+httpx
+passlib[bcrypt]
+python-jose[cryptography]
+pytest
+alembic

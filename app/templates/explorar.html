@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorar - Matchfire 🔥</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        orbitron: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        background: '#0D1720',
+                        foreground: '#ffffff',
+                        primary: '#9D6B1C', 
+                        accent: '#2DD4BF',
+                        card: 'rgba(20, 30, 45, 0.85)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0D1720; color: #ffffff; overflow-x: hidden; }
+        .glass {
+            background: rgba(13, 23, 32, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .neon-border {
+            border: 1px solid rgba(157, 107, 28, 0.5);
+            box-shadow: 0 0 15px rgba(157, 107, 28, 0.3);
+        }
+        /* Swipe Animations */
+        .swipe-card {
+            transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+            will-change: transform;
+        }
+        .swipe-left { transform: translateX(-150%) rotate(-15deg); opacity: 0; pointer-events: none;}
+        .swipe-right { transform: translateX(150%) rotate(15deg); opacity: 0; pointer-events: none;}
+    </style>
+</head>
+<body class="min-h-screen flex flex-col h-screen">
+
+    <!-- Top Navigation Híbrida -->
+    <nav class="glass w-full z-10 px-6 py-4 flex items-center justify-between shadow-md">
+        <a href="/" class="flex items-center gap-2">
+            <span class="font-orbitron font-bold text-xl text-white">MATCH<span class="text-primary">FIRE</span></span>
+        </a>
+        <div class="flex gap-4">
+            <button class="bg-card px-4 py-2 rounded-xl text-sm font-semibold border border-primary/30 text-primary">Filtros (IBGE)</button>
+            <a href="/cadastro" class="bg-primary/20 p-2 rounded-full border border-primary/50 text-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+                </svg>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Swipe Deck Container -->
+    <main class="flex-grow flex items-center justify-center p-4 relative overflow-hidden">
+        
+        <!-- Cartão Vazio (Quando acaba os perfis) -->
+        <div id="noMoreCards" class="absolute inset-0 flex flex-col items-center justify-center opacity-0 transition-opacity duration-500 z-0">
+            <span class="text-6xl mb-4">🏜️</span>
+            <h2 class="font-orbitron text-2xl font-bold text-white mb-2">Acabou a Lenha!</h2>
+            <p class="text-gray-400 text-center max-w-sm">Não há mais perfis na sua região IBGE. Amplie a distância nos filtros.</p>
+        </div>
+
+        <!-- Renderizar Cartões Stackados -->
+        <div id="cardDeck" class="relative w-full max-w-sm h-[600px] z-10">
+            <!-- Cards will be populated by Python/JS -->
+        </div>
+
+    </main>
+
+    <!-- Botões Inferiores -->
+    <div class="fixed bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-6 z-20">
+        <button onclick="handlePreAction('pass')" class="w-16 h-16 rounded-full glass border border-red-500/30 flex items-center justify-center text-red-500 hover:bg-red-500/20 hover:scale-110 transition-all shadow-[0_0_15px_rgba(239,68,68,0.2)]">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+        <button class="w-12 h-12 rounded-full glass border border-blue-400/30 flex items-center justify-center text-blue-400 hover:bg-blue-400/20 hover:scale-110 transition-all">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" /></svg>
+        </button>
+        <button onclick="handlePreAction('like')" class="w-16 h-16 rounded-full glass neon-border flex items-center justify-center text-primary hover:bg-primary/20 hover:scale-110 transition-all shadow-[0_0_20px_rgba(157,107,28,0.4)]">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" /></svg>
+        </button>
+    </div>
+
+    <!-- Modais de Match -->
+    <div id="matchModal" class="fixed inset-0 bg-background/95 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="text-center p-8">
+            <h1 class="font-orbitron font-900 text-5xl text-primary mb-4 drop-shadow-[0_0_15px_rgba(157,107,28,1)]">MATCH 🔥</h1>
+            <p class="text-xl text-white mb-8">Essa fogueira deu liga!</p>
+            <div class="flex gap-4">
+                <button onclick="closeMatch()" class="bg-card border border-primary/50 text-white px-8 py-3 rounded-xl hover:bg-white/5 transition">Continuar Swipando</button>
+                <button onclick="closeMatch()" class="bg-primary text-black font-bold px-8 py-3 rounded-xl neon-border hover:opacity-90 transition">Mandar Mensagem</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fake Mock Data (simulating Python response)
+        const perfisMocados = [
+            { id: 1, name: "Lucas", age: 24, location: "Aracaju - SE", profissao: "Engenheiro(a)", bio: "Amo a praia, viajar nos finais de semana e comer aquele cuscuz! 🔥", photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500&h=700&fit=crop" },
+            { id: 2, name: "Maria", age: 27, location: "Maceió - AL", profissao: "Advogada", bio: "Fã de um bom forró, amo dogs e vinho. Vamos bater papo?!", photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&h=700&fit=crop" },
+            { id: 3, name: "João", age: 29, location: "Salvador - BA", profissao: "Autônomo", bio: "A vida é muito curta pra não rir.", photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&h=700&fit=crop" }
+        ];
+
+        const deck = document.getElementById('cardDeck');
+        
+        function renderCards() {
+            deck.innerHTML = '';
+            // Render on reverse to stack properly visually
+            [...perfisMocados].reverse().forEach((p, index) => {
+                const card = document.createElement('div');
+                card.className = `swipe-card absolute inset-0 w-full rounded-3xl overflow-hidden glass border border-white/10 shadow-xl flex flex-col justify-end bg-cover bg-center`;
+                card.style.backgroundImage = `url('${p.photo}')`;
+                card.style.zIndex = perfisMocados.length - index;
+                // Add slight vertical offset for visual stacking
+                const visualIndex = perfisMocados.length - 1 - index;
+                card.style.transform = `scale(${1 - visualIndex * 0.03}) translateY(-${visualIndex * 15}px)`;
+                
+                card.innerHTML = `
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+                    <div class="relative p-6 z-10 w-full">
+                        <div class="inline-flex py-1 px-3 bg-primary/20 border border-primary/30 rounded-full text-xs font-semibold text-primary mb-3 backdrop-blur-md">
+                            ${p.profissao}
+                        </div>
+                        <h2 class="text-3xl font-bold text-white mb-1 drop-shadow-lg">${p.name}, ${p.age}</h2>
+                        <div class="flex items-center text-gray-300 text-sm mb-3">
+                            <svg class="w-4 h-4 mr-1 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+                            ${p.location}
+                        </div>
+                        <p class="text-gray-100 text-sm line-clamp-2">${p.bio}</p>
+                    </div>
+                `;
+                deck.appendChild(card);
+            });
+        }
+
+        function handlePreAction(actionType) {
+            const cards = document.querySelectorAll('.swipe-card');
+            if (cards.length === 0) return;
+            
+            const topCard = cards[cards.length - 1]; // last in DOM is top visually
+            
+            if (actionType === 'like') {
+                topCard.classList.add('swipe-right');
+                // Simulate Match randomizer 30% chance logic
+                if (Math.random() > 0.6) {
+                    setTimeout(() => {
+                        document.getElementById('matchModal').classList.remove('opacity-0', 'pointer-events-none');
+                    }, 400);
+                }
+            } else {
+                topCard.classList.add('swipe-left');
+            }
+
+            // Remove card from array and re-render visual scale of remaining
+            setTimeout(() => {
+                topCard.remove();
+                perfisMocados.shift();
+                recomputeStack();
+            }, 300);
+        }
+
+        function recomputeStack() {
+            const cards = document.querySelectorAll('.swipe-card');
+            if (cards.length === 0) {
+                document.getElementById('noMoreCards').style.opacity = '1';
+                return;
+            }
+            // Repos
+            Array.from(cards).forEach((c, index) => {
+                const visualIndex = cards.length - 1 - index;
+                c.style.transform = `scale(${1 - visualIndex * 0.03}) translateY(-${visualIndex * 15}px)`;
+            });
+        }
+
+        function closeMatch() {
+            document.getElementById('matchModal').classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        // Initialize
+        renderCards();
+    </script>
+</body>
+</html>

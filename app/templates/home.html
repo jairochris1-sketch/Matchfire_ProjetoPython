@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matchfire 🔥 | Encontros no Nordeste</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: { 
+                        primary: '#FCA311', 
+                        dark: '#0F172A',
+                        darker: '#0B0F19',
+                        panel: 'rgba(15, 23, 42, 0.75)'
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0F19;
+            color: #ffffff;
+            overflow-x: hidden;
+            animation: bg-slider 20s infinite ease-in-out;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Efeito opcional de Slideshow se vc tiver as imagens baixadas */
+        @keyframes bg-slider {
+            0%, 15% { background-image: linear-gradient(to right, rgba(11,15,25,0.95) 0%, rgba(11,15,25,0.8) 40%, rgba(11,15,25,0.3) 100%), url('/static/images/bg1.jpg'); }
+            20%, 35% { background-image: linear-gradient(to right, rgba(11,15,25,0.95) 0%, rgba(11,15,25,0.8) 40%, rgba(11,15,25,0.3) 100%), url('/static/images/bg2.jpg'); }
+            40%, 55% { background-image: linear-gradient(to right, rgba(11,15,25,0.95) 0%, rgba(11,15,25,0.8) 40%, rgba(11,15,25,0.3) 100%), url('/static/images/bg3.jpg'); }
+            60%, 75% { background-image: linear-gradient(to right, rgba(11,15,25,0.95) 0%, rgba(11,15,25,0.8) 40%, rgba(11,15,25,0.3) 100%), url('/static/images/bg4.png'); }
+            80%, 95% { background-image: linear-gradient(to right, rgba(11,15,25,0.95) 0%, rgba(11,15,25,0.8) 40%, rgba(11,15,25,0.3) 100%), url('/static/images/bg5.png'); }
+            100% { background-image: linear-gradient(to right, rgba(11,15,25,0.95) 0%, rgba(11,15,25,0.8) 40%, rgba(11,15,25,0.3) 100%), url('/static/images/bg1.jpg'); }
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .primary-border-glow {
+            border: 1px solid #FCA311;
+            box-shadow: 0 0 10px rgba(252, 163, 17, 0.3);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+    
+    <!-- Header -->
+    <header class="w-full px-8 py-6 flex items-center justify-between">
+        <!-- Badge left -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/40 bg-dark/40 backdrop-blur-sm">
+            <svg class="w-4 h-4 text-primary" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span class="text-xs font-semibold text-primary tracking-wider uppercase">Conexões Reais</span>
+        </div>
+        <!-- Logo ou menu pode vir aqui se quiser -->
+    </header>
+
+    <!-- Main Hero -->
+    <main class="flex-grow flex items-center px-4 md:px-12 lg:px-20 max-w-[1600px] mx-auto w-full">
+        <div class="w-full flex gap-12 lg:gap-20">
+            
+            <!-- Left Column: Copy & Actions -->
+            <div class="w-full lg:w-3/5 flex flex-col justify-center space-y-8 z-10 pt-10">
+                <!-- Headline -->
+                <h1 class="text-5xl md:text-6xl lg:text-[75px] font-extrabold leading-[1.05] tracking-tight">
+                    <span class="text-white drop-shadow-lg">Você não está</span><br/>
+                    <span class="text-white drop-shadow-lg">aqui por acaso...</span><br/>
+                    <span class="text-primary drop-shadow-[0_2px_10px_rgba(252,163,17,0.3)]">alguém está te</span><br/>
+                    <span class="text-primary drop-shadow-[0_2px_10px_rgba(252,163,17,0.3)]">esperando.</span>
+                </h1>
+
+                <!-- Subheadline -->
+                <p class="text-gray-300 text-lg md:text-xl max-w-xl leading-relaxed">
+                    Do sertão ao litoral, encontre alguém que entenda sua história.
+                    Conexões reais entre pessoas nordestinas.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                    <!-- Btn Esquerda (Primário) -->
+                    <a href="/cadastro" class="inline-flex items-center justify-center gap-3 bg-primary hover:bg-[#E5910A] text-dark font-bold text-lg px-8 py-4.5 min-h-[70px] rounded-2xl w-full sm:w-[280px] shadow-[0_4px_20px_rgba(252,163,17,0.4)] transition-all transform hover:-translate-y-1">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17.5 19C15.6 20.3 13.5 21 12 21C7 21 4 16 4 12C4 7 12 2 12 2C12 2 20 7 20 12C20 14.5 19.3 16.6 17.5 19Z"/>
+                            <path d="M12 17C10.5 17 9.5 15.5 9.5 14C9.5 12 12 9 12 9C12 9 14.5 12 14.5 14C14.5 15.5 13.5 17 12 17Z"/>
+                        </svg>
+                        <span>Quero Encontrar<br/>Alguém</span>
+                    </a>
+                    
+                    <!-- Btn Direita (Destaque) -->
+                    <a href="/explorar" class="inline-flex items-center justify-center gap-3 bg-dark/60 backdrop-blur-md border border-gray-600 hover:border-primary text-gray-200 hover:text-primary font-bold text-lg px-8 py-4.5 min-h-[70px] rounded-2xl w-full sm:w-[280px] transition-all transform hover:-translate-y-1">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                        </svg>
+                        <span>Quero Aparecer em<br/>Destaque</span>
+                    </a>
+                </div>
+
+                <!-- Formulário de Busca Rápida -->
+                <div class="pt-6 w-full max-w-2xl">
+                    <p class="text-sm text-gray-400 mb-3 flex items-center gap-2">
+                        <span>👩🏽‍🌾</span> Encontre pessoas do seu sertão
+                    </p>
+                    <div class="glass-panel p-2 rounded-2xl flex flex-col md:flex-row gap-2 border border-white/10 relative z-20">
+                        <div class="flex-1 px-4 py-2 flex relative">
+                            <select id="estadoHero" class="w-full bg-transparent text-white outline-none appearance-none cursor-pointer">
+                                <option value="" class="text-black">📍 Estado</option>
+                            </select>
+                            <svg class="w-4 h-4 text-gray-400 absolute right-4 top-3 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        
+                        <div class="w-px bg-white/10 hidden md:block"></div>
+                        
+                        <div class="flex-1 px-4 py-2 flex relative">
+                            <select id="cidadeHero" disabled class="w-full bg-transparent text-gray-400 outline-none appearance-none cursor-pointer">
+                                <option value="" class="text-black">Cidade (opcional)</option>
+                            </select>
+                            <svg class="w-4 h-4 text-gray-400 absolute right-4 top-3 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        
+                        <button class="bg-primary hover:bg-[#E5910A] text-dark font-bold px-8 py-3 rounded-xl flex items-center justify-center gap-2 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                            Buscar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Banner inferior -->
+                <div class="glass-panel border-white/5 rounded-2xl p-4 flex items-start gap-4 max-w-2xl mt-4">
+                    <div class="mt-1">
+                        <svg class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 9l6-6 6 6M6 15l6 6 6-6"/>
+                        </svg>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        <span class="text-primary font-semibold">Destaque seu perfil</span> e seja visto primeiro por quem também está procurando alguém como você.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Column: Card Preview -->
+            <div class="hidden lg:flex w-2/5 justify-end relative items-center pointer-events-none z-10 pl-10 pt-10">
+                <!-- Main Card Replica from Screenshot -->
+                <div class="relative w-[480px] h-[640px] rounded-3xl primary-border-glow overflow-hidden bg-cover bg-center shadow-2xl" 
+                     style="background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&fit=crop');">
+                    
+                    <!-- Overlay shadow for text -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-darker/90 via-transparent to-black/20"></div>
+
+                    <!-- Top Left Badge -->
+                    <div class="absolute top-6 left-6 bg-dark/80 backdrop-blur-md rounded-full px-5 py-2">
+                        <span class="text-primary font-semibold tracking-wide">Juliana Pires</span>
+                    </div>
+
+                    <!-- Pagination right -->
+                    <div class="absolute right-4 top-1/3 flex flex-col gap-2">
+                        <div class="w-2 h-2 rounded-full bg-white/30"></div>
+                        <div class="w-2 h-2 rounded-full bg-white/30"></div>
+                        <div class="w-2 h-2 rounded-full bg-white/30"></div>
+                        <div class="w-2 h-8 rounded-full bg-primary shadow-[0_0_8px_#FCA311]"></div>
+                        <div class="w-2 h-2 rounded-full bg-white/30"></div>
+                        <div class="w-2 h-2 rounded-full bg-white/30"></div>
+                    </div>
+
+                    <!-- Navigation arrows -->
+                    <div class="absolute inset-x-4 top-1/2 -translate-y-1/2 flex justify-between">
+                        <div class="w-10 h-10 rounded-full bg-darker/60 backdrop-blur border border-white/10 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-darker/60 backdrop-blur border border-white/10 flex items-center justify-center mr-8">
+                            <svg class="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Status Card -->
+                    <div class="absolute bottom-6 left-6 right-6">
+                        <div class="bg-[#151D2C]/90 backdrop-blur-md border border-primary/50 p-4 rounded-xl shadow-lg">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse shadow-[0_0_8px_#22c55e]"></span>
+                                <span class="text-xs font-bold tracking-widest text-[#E2E8F0]">ONLINE AGORA</span>
+                            </div>
+                            <p class="text-gray-400 text-sm mt-1">Fortaleza, CE • 237 pessoas perto de você</p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- Script de Integração com a API Python do IBGE -->
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const estadoSelect = document.getElementById('estadoHero');
+            const cidadeSelect = document.getElementById('cidadeHero');
+
+            try {
+                const response = await fetch('/api/localidades/estados');
+                const estados = await response.json();
+                estados.forEach(est => {
+                    const opt = document.createElement('option');
+                    opt.value = est.sigla;
+                    opt.className = "text-black";
+                    opt.textContent = est.nome;
+                    estadoSelect.appendChild(opt);
+                });
+
+                estadoSelect.addEventListener('change', async (e) => {
+                    const uf = e.target.value;
+                    if (!uf) {
+                        cidadeSelect.innerHTML = '<option value="" class="text-black">Cidade (opcional)</option>';
+                        cidadeSelect.disabled = true;
+                        return;
+                    }
+                    
+                    cidadeSelect.disabled = false;
+                    cidadeSelect.classList.remove('text-gray-400');
+                    cidadeSelect.classList.add('text-white');
+                    cidadeSelect.innerHTML = '<option value="" class="text-black">Carregando...</option>';
+
+                    const resCidades = await fetch(`/api/localidades/estados/${uf}/municipios`);
+                    const cidades = await resCidades.json();
+
+                    cidadeSelect.innerHTML = '<option value="" class="text-black">Cidade (opcional)</option>';
+                    cidades.forEach(cid => {
+                        const opt = document.createElement('option');
+                        opt.value = cid.nome;
+                        opt.className = "text-black";
+                        opt.textContent = cid.nome;
+                        cidadeSelect.appendChild(opt);
+                    });
+                });
+            } catch (e) {
+                console.error("Modo Visual sem backend ativo ou Erro no Fetch.");
+            }
+        });
+    </script>
+</body>
+</html>
