@@ -2,7 +2,10 @@ fastapi
 uvicorn[standard]
 sqlalchemy
 pydantic
+pydantic-settings
+python-multipart
 httpx
+jinja2
 passlib[bcrypt]
 python-jose[cryptography]
 pytest

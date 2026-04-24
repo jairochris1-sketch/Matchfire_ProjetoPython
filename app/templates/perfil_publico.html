@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ profile.name }} - Matchfire 🔥</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = { darkMode:'class', theme:{ extend:{ fontFamily:{ sans:['Inter','sans-serif'], orbitron:['Orbitron','sans-serif'] }, colors:{ background:'#0D1720', primary:'#F59E0B' } } } }
+    </script>
+    <style>
+        body { background-color:#0D1720; color:#fff; font-family:'Inter',sans-serif; }
+        .glass { background:rgba(13,23,32,0.7); backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,0.07); }
+    </style>
+</head>
+<body class="min-h-screen">
+
+<nav class="glass w-full px-5 py-3 flex items-center justify-between shadow-md sticky top-0 z-10">
+    <a href="/" class="font-orbitron font-bold text-lg">MATCH<span class="text-primary">FIRE</span></a>
+    <a href="/explorar" class="text-sm text-gray-300 hover:text-white transition">← Voltar</a>
+</nav>
+
+<main class="max-w-2xl mx-auto px-4 py-8">
+
+    <!-- Foto e infos principais -->
+    <div class="glass rounded-3xl overflow-hidden mb-6 shadow-2xl">
+        {% if profile.profile_photo %}
+        <img src="{{ profile.profile_photo }}" class="w-full h-80 object-cover object-top" alt="{{ profile.name }}">
+        {% else %}
+        <div class="w-full h-80 bg-gradient-to-br from-primary/20 to-white/5 flex items-center justify-center text-8xl">👤</div>
+        {% endif %}
+
+        <div class="p-6">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <h1 class="text-3xl font-bold text-white">{{ profile.name }}, {{ profile.age }}</h1>
+                    <p class="text-gray-400 flex items-center gap-1 mt-1">
+                        <span>📍</span>
+                        {{ profile.cidade or '' }}{% if profile.cidade and profile.estado %}, {% endif %}{{ profile.estado or '' }}
+                    </p>
+                    {% if profile.height_cm %}
+                    <p class="text-gray-400 text-sm mt-1">📏 {{ profile.height_cm }} cm</p>
+                    {% endif %}
+                </div>
+                {% if profile.is_premium %}
+                <span class="bg-primary/20 border border-primary/40 text-primary text-xs font-bold px-3 py-1.5 rounded-full">⭐ Premium</span>
+                {% endif %}
+            </div>
+
+            {% if profile.bio %}
+            <div class="bg-white/5 rounded-2xl p-4 mb-5">
+                <p class="text-gray-200 leading-relaxed">{{ profile.bio }}</p>
+            </div>
+            {% endif %}
+
+            <!-- Galeria de Fotos -->
+            {% if profile.photos %}
+            <div class="mb-6">
+                <h3 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-3">Galeria de Fotos</h3>
+                <div class="grid grid-cols-3 gap-2">
+                    {% for photo in profile.photos %}
+                    <div class="aspect-square rounded-xl overflow-hidden cursor-pointer hover:opacity-80 transition-opacity" onclick="expandirFoto('{{ photo.photo_path }}')">
+                        <img src="{{ photo.photo_path }}" class="w-full h-full object-cover">
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Modal Visualizador de Foto -->
+            <div id="photoModal" class="fixed inset-0 bg-black/95 z-[100] hidden flex items-center justify-center p-4" onclick="fecharFoto()">
+                <img id="modalImg" src="" class="max-w-full max-h-full rounded-lg shadow-2xl">
+                <button class="absolute top-6 right-6 text-white text-3xl">&times;</button>
+            </div>
+
+            <!-- Botões de ação -->
+            <div class="flex gap-3">
+                <button onclick="agir('pass')" class="flex-1 py-3 rounded-2xl border border-red-500/30 text-red-400 font-semibold hover:bg-red-500/10 transition flex items-center justify-center gap-2">
+                    ❌ Não curtir
+                </button>
+                <button onclick="agir('super_like')" class="py-3 px-5 rounded-2xl border border-blue-400/40 text-blue-400 font-semibold hover:bg-blue-400/10 transition flex items-center justify-center gap-2">
+                    ⭐ Super
+                </button>
+                <button onclick="agir('like')" class="flex-1 py-3 rounded-2xl bg-primary text-black font-bold hover:opacity-90 transition flex items-center justify-center gap-2">
+                    ❤️ Curtir
+                </button>
+            </div>
+
+            <!-- Bloquear / Ocultar -->
+            <div class="flex gap-3 mt-3">
+                <button onclick="agir('hide')" class="flex-1 py-2.5 rounded-2xl border border-white/10 text-gray-400 text-sm hover:bg-white/5 transition">
+                    🙈 Não ver mais
+                </button>
+                <button onclick="agir('block')" class="flex-1 py-2.5 rounded-2xl border border-red-500/20 text-red-400 text-sm hover:bg-red-500/10 transition">
+                    🚫 Bloquear
+                </button>
+                <button onclick="denunciar()" class="flex-1 py-2.5 rounded-2xl border border-gray-600 text-gray-400 text-sm hover:bg-white/5 transition">
+                    ⚠️ Denunciar
+                </button>
+            </div>
+
+            <!-- Feedback -->
+            <div id="feedback" class="hidden mt-4 text-center"></div>
+        </div>
+    </div>
+
+</main>
+
+<script>
+    const profileId = {{ profile.id }};
+
+    async function agir(tipo) {
+        const labels = { like:'Curtido!', pass:'Passado', super_like:'Super Like!', hide:'Perfil ocultado', block:'Bloqueado' };
+        const colors = { like:'text-primary', pass:'text-gray-400', super_like:'text-blue-400', hide:'text-yellow-400', block:'text-red-400' };
+
+        try {
+            const res = await fetch('/api/acao', {
+                method: 'POST',
+                headers: {'Content-Type':'application/json'},
+                body: JSON.stringify({ liked_id: profileId, action_type: tipo })
+            });
+            const data = await res.json();
+
+            const fb = document.getElementById('feedback');
+            fb.textContent = labels[tipo] || 'Feito!';
+            fb.className = `mt-4 text-center font-bold text-lg ${colors[tipo]}`;
+            fb.classList.remove('hidden');
+
+            if (data.is_match) {
+                fb.textContent = '🔥 É um Match! Vocês se curtiram!';
+                fb.className = 'mt-4 text-center font-bold text-xl text-primary';
+            }
+
+            // Redireciona após 1.5s para bloquear/ocultar/pass
+            if (['block','hide','pass'].includes(tipo)) {
+                setTimeout(() => window.location.href = '/explorar', 1500);
+            }
+        } catch(e) {
+            const fb = document.getElementById('feedback');
+            fb.textContent = 'Erro de conexão. Tente novamente.';
+            fb.className = 'mt-4 text-center text-red-400';
+            fb.classList.remove('hidden');
+        }
+    }
+    async function denunciar() {
+        const motivo = prompt('Por qual motivo deseja denunciar este perfil? (Ex: Foto falsa, comportamento inadequado)');
+        if (!motivo) return;
+        
+        try {
+            const res = await fetch('/api/denunciar', {
+                method: 'POST',
+                headers: {'Content-Type':'application/json'},
+                body: JSON.stringify({ reported_id: profileId, reason: motivo })
+            });
+            if (res.ok) {
+                alert('Denúncia enviada. O perfil foi bloqueado para sua segurança.');
+                window.location.href = '/explorar';
+            }
+        } catch(e) { alert('Erro ao enviar denúncia.'); }
+    }
+
+    function expandirFoto(src) {
+        const modal = document.getElementById('photoModal');
+        const img = document.getElementById('modalImg');
+        img.src = src;
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function fecharFoto() {
+        const modal = document.getElementById('photoModal');
+        modal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+    }
+</script>
+</body>
+</html>

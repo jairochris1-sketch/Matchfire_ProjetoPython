@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloqueados - Matchfire 🔥</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter','sans-serif'], orbitron: ['Orbitron','sans-serif'] },
+                    colors: { background:'#0D1720', primary:'#F59E0B', card:'rgba(20,30,45,0.9)' }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color:#0D1720; color:#fff; font-family:'Inter',sans-serif; }
+        .glass { background:rgba(13,23,32,0.7); backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,0.07); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <nav class="glass w-full z-10 px-5 py-4 flex items-center justify-between shadow-md">
+        <a href="/" class="font-orbitron font-bold text-xl">MATCH<span class="text-primary">FIRE</span></a>
+        <a href="/explorar" class="text-gray-400 hover:text-white transition text-sm font-medium">Voltar</a>
+    </nav>
+
+    <main class="max-w-2xl mx-auto w-full p-6">
+        <h1 class="font-orbitron text-2xl font-bold mb-6 flex items-center gap-2">
+            🚫 Usuários Bloqueados
+        </h1>
+
+        <div id="blockedList" class="space-y-3">
+            <!-- Carregando... -->
+            <div class="p-8 text-center text-gray-500">Buscando lista...</div>
+        </div>
+    </main>
+
+    <script>
+        async function loadBlocked() {
+            const res = await fetch('/api/bloqueados');
+            const data = await res.json();
+            const list = document.getElementById('blockedList');
+            list.innerHTML = '';
+
+            if (data.bloqueados.length === 0) {
+                list.innerHTML = '<div class="glass p-8 rounded-2xl text-center text-gray-400">Você não bloqueou ninguém. Tudo limpo! ✨</div>';
+                return;
+            }
+
+            data.bloqueados.forEach(u => {
+                const item = document.createElement('div');
+                item.className = 'glass p-4 rounded-2xl flex items-center justify-between';
+                item.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <img src="${u.profile_photo || 'https://via.placeholder.com/150'}" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h3 class="font-bold text-white">${u.name}</h3>
+                            <p class="text-xs text-gray-500">${u.cidade || '---'}</p>
+                        </div>
+                    </div>
+                    <button onclick="unblock(${u.id})" class="text-xs bg-white/5 border border-white/10 px-4 py-2 rounded-xl hover:bg-red-500/20 hover:text-red-400 hover:border-red-500/40 transition">
+                        Desbloquear
+                    </button>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        async function unblock(id) {
+            if (!confirm('Deseja desbloquear este usuário?')) return;
+            const res = await fetch(`/api/desbloquear/${id}`, { method: 'POST' });
+            if (res.ok) loadBlocked();
+        }
+
+        loadBlocked();
+    </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quem me curtiu - Matchfire 🔥</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans:['Inter','sans-serif'], orbitron:['Orbitron','sans-serif'] },
+                    colors: { background:'#0D1720', primary:'#F59E0B' }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color:#0D1720; color:#fff; font-family:'Inter',sans-serif; }
+        .glass { background:rgba(13,23,32,0.7); backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,0.07); }
+        .card-liker { transition: transform 0.2s, box-shadow 0.2s; }
+        .card-liker:hover { transform:translateY(-4px); box-shadow:0 8px 30px rgba(245,158,11,0.15); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<!-- Nav -->
+<nav class="glass w-full px-5 py-3 flex items-center justify-between shadow-md sticky top-0 z-10">
+    <a href="/" class="font-orbitron font-bold text-lg">MATCH<span class="text-primary">FIRE</span></a>
+    <div class="flex gap-3 items-center">
+        <a href="/matches" class="text-sm font-semibold text-primary hover:underline">💬 Conversas</a>
+        <a href="/explorar" class="text-sm text-gray-400 hover:text-white transition">← Voltar</a>
+        <a href="/perfil" class="bg-primary/20 p-2 rounded-full border border-primary/40 text-primary hover:bg-primary/30 transition">
+            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
+        </a>
+    </div>
+</nav>
+
+<main class="flex-grow max-w-4xl mx-auto w-full px-4 py-8">
+
+    <!-- Cabeçalho -->
+    <div class="text-center mb-8">
+        <div class="text-5xl mb-3">❤️</div>
+        <h1 class="font-orbitron text-3xl font-bold mb-2">Quem curtiu você</h1>
+        <p class="text-gray-400">Estas pessoas já demonstraram interesse no seu perfil.</p>
+    </div>
+
+    <!-- Loading -->
+    <div id="loadingState" class="flex flex-col items-center justify-center py-20">
+        <div class="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin mb-3"></div>
+        <p class="text-gray-400 text-sm">Carregando...</p>
+    </div>
+
+    <!-- Estado vazio -->
+    <div id="emptyState" class="hidden text-center py-20">
+        <div class="text-6xl mb-4">🏜️</div>
+        <h2 class="text-xl font-bold text-white mb-2">Nenhuma curtida ainda</h2>
+        <p class="text-gray-400 mb-6">Continue explorando perfis para receber curtidas de volta!</p>
+        <a href="/explorar" class="bg-primary text-black font-bold px-6 py-2.5 rounded-xl hover:opacity-90 transition inline-block">🔥 Explorar perfis</a>
+    </div>
+
+    <!-- Grid de Likers -->
+    <div id="likersGrid" class="hidden grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
+
+</main>
+
+<script>
+    async function carregarCurtidas() {
+        try {
+            const res = await fetch('/api/quem-me-curtiu');
+            const data = await res.json();
+            document.getElementById('loadingState').classList.add('hidden');
+
+            if (!data.likers || data.likers.length === 0) {
+                document.getElementById('emptyState').classList.remove('hidden');
+                return;
+            }
+
+            const grid = document.getElementById('likersGrid');
+            grid.classList.remove('hidden');
+            grid.innerHTML = '';
+
+            data.likers.forEach(liker => {
+                const card = document.createElement('div');
+                card.className = 'card-liker glass rounded-2xl overflow-hidden cursor-pointer border border-white/5 hover:border-primary/40 transition-all';
+
+                const photo = liker.profile_photo
+                    ? `<img src="${liker.profile_photo}" class="w-full h-40 object-cover" alt="${liker.name}">`
+                    : `<div class="w-full h-40 bg-gradient-to-br from-primary/20 to-white/5 flex items-center justify-center text-5xl">👤</div>`;
+
+                const date = new Date(liker.liked_at);
+                const dateStr = date.toLocaleDateString('pt-BR', { day:'2-digit', month:'short' });
+
+                card.innerHTML = `
+                    ${photo}
+                    <div class="p-3">
+                        <h3 class="font-bold text-white text-sm">${liker.name}, ${liker.age}</h3>
+                        <p class="text-xs text-gray-400">${liker.cidade || ''} ${liker.estado ? ', ' + liker.estado : ''}</p>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-xs text-primary">❤️ ${dateStr}</span>
+                        </div>
+                    </div>`;
+                grid.appendChild(card);
+            });
+
+            // Atualizar título com contagem
+            document.querySelector('h1').textContent = `Quem curtiu você (${data.total})`;
+
+        } catch(e) {
+            document.getElementById('loadingState').classList.add('hidden');
+            document.getElementById('emptyState').classList.remove('hidden');
+        }
+    }
+
+    carregarCurtidas();
+</script>
+</body>
+</html>

@@ -26,7 +26,7 @@
             background-color: #0B0F19;
             color: #ffffff;
             overflow-x: hidden;
-            animation: bg-slider 20s infinite ease-in-out;
+            animation: bg-slider 360s infinite ease-in-out;
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -34,13 +34,38 @@
 
         /* Efeito opcional de Slideshow se vc tiver as imagens baixadas */
         @keyframes bg-slider {
-            0%, 15% { background-image: linear-gradient(to right, rgba(11,15,25,0.95) 0%, rgba(11,15,25,0.8) 40%, rgba(11,15,25,0.3) 100%), url('/static/images/bg1.jpg'); }
-            20%, 35% { background-image: linear-gradient(to right, rgba(11,15,25,0.95) 0%, rgba(11,15,25,0.8) 40%, rgba(11,15,25,0.3) 100%), url('/static/images/bg2.jpg'); }
-            40%, 55% { background-image: linear-gradient(to right, rgba(11,15,25,0.95) 0%, rgba(11,15,25,0.8) 40%, rgba(11,15,25,0.3) 100%), url('/static/images/bg3.jpg'); }
-            60%, 75% { background-image: linear-gradient(to right, rgba(11,15,25,0.95) 0%, rgba(11,15,25,0.8) 40%, rgba(11,15,25,0.3) 100%), url('/static/images/bg4.png'); }
-            80%, 95% { background-image: linear-gradient(to right, rgba(11,15,25,0.95) 0%, rgba(11,15,25,0.8) 40%, rgba(11,15,25,0.3) 100%), url('/static/images/bg5.png'); }
-            100% { background-image: linear-gradient(to right, rgba(11,15,25,0.95) 0%, rgba(11,15,25,0.8) 40%, rgba(11,15,25,0.3) 100%), url('/static/images/bg1.jpg'); }
+            0%, 9% { background-image: linear-gradient(to right, rgba(11,15,25,0.98) 0%, rgba(11,15,25,0.9) 40%, rgba(11,15,25,0.85) 100%), url('/static/images/bg1.jpg'); }
+            10%, 19% { background-image: linear-gradient(to right, rgba(11,15,25,0.98) 0%, rgba(11,15,25,0.9) 40%, rgba(11,15,25,0.85) 100%), url('/static/images/bg2.jpg'); }
+            20%, 29% { background-image: linear-gradient(to right, rgba(11,15,25,0.98) 0%, rgba(11,15,25,0.9) 40%, rgba(11,15,25,0.85) 100%), url('/static/images/bg3.jpg'); }
+            30%, 39% { background-image: linear-gradient(to right, rgba(11,15,25,0.98) 0%, rgba(11,15,25,0.9) 40%, rgba(11,15,25,0.85) 100%), url('/static/images/bg4.png'); }
+            40%, 49% { background-image: linear-gradient(to right, rgba(11,15,25,0.98) 0%, rgba(11,15,25,0.9) 40%, rgba(11,15,25,0.85) 100%), url('/static/images/bg5.png'); }
+            50%, 59% { background-image: linear-gradient(to right, rgba(11,15,25,0.98) 0%, rgba(11,15,25,0.9) 40%, rgba(11,15,25,0.85) 100%), url('/static/images/casal_adulto_mercado_casual.png'); }
+            60%, 69% { background-image: linear-gradient(to right, rgba(11,15,25,0.98) 0%, rgba(11,15,25,0.9) 40%, rgba(11,15,25,0.85) 100%), url('/static/images/casal_jovem_praia_casual.png'); }
+            70%, 79% { background-image: linear-gradient(to right, rgba(11,15,25,0.98) 0%, rgba(11,15,25,0.9) 40%, rgba(11,15,25,0.85) 100%), url('/static/images/casal_maduro_interior_simples.png'); }
+            80%, 89% { background-image: linear-gradient(to right, rgba(11,15,25,0.98) 0%, rgba(11,15,25,0.9) 40%, rgba(11,15,25,0.85) 100%), url('/static/images/casal_sergipe_simples.png'); }
+            90%, 99% { background-image: linear-gradient(to right, rgba(11,15,25,0.98) 0%, rgba(11,15,25,0.9) 40%, rgba(11,15,25,0.85) 100%), url('/static/images/dwdwdwdw.jpg'); }
+            100% { background-image: linear-gradient(to right, rgba(11,15,25,0.98) 0%, rgba(11,15,25,0.9) 40%, rgba(11,15,25,0.85) 100%), url('/static/images/bg1.jpg'); }
         }
+
+        /* Animação para Carrossel Infinito */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-280px * 4 - 1.5rem * 4)); }
+        }
+        .carousel-container {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+        .carousel-track {
+            display: flex;
+            gap: 1.5rem;
+            width: max-content;
+            animation: scroll 40s linear infinite;
+        }
+        .carousel-track:hover { animation-play-state: paused; }
+
+        #heroProfileCard { transition: opacity 1s ease-in-out; }
 
         .glass-panel {
             background: rgba(15, 23, 42, 0.6);
@@ -55,71 +80,131 @@
 
         .custom-scrollbar::-webkit-scrollbar { width: 6px; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+
+        /* Ocultar elementos padrão do Google Translate */
+        .goog-te-banner-frame.skiptranslate { display: none !important; }
+        body { top: 0px !important; }
+        .goog-tooltip { display: none !important; }
+        .goog-tooltip:hover { display: none !important; }
+        .goog-text-highlight { background-color: transparent !important; border: none !important; box-shadow: none !important; }
+        
+        /* Ajustes para telas curtas (ex: 1366x768) */
+        @media (max-height: 800px) {
+            .hero-title { font-size: 3rem !important; line-height: 1 !important; }
+            .profile-card-home { width: 320px !important; height: 440px !important; }
+            .section-py { py-12 !important; }
+            header { padding-top: 1rem !important; padding-bottom: 1rem !important; }
+            .cta-btn { min-h-[60px] !important; padding-top: 1rem !important; padding-bottom: 1rem !important; font-size: 1rem !important; }
+            .search-bar { padding: 0.5rem !important; }
+        }
+
+        /* Animação para Carrossel Infinito */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-280px * 4 - 1.5rem * 4)); }
+        }
+        .carousel-track {
+            display: flex;
+            gap: 1.5rem;
+            width: max-content;
+            animation: scroll 40s linear infinite;
+        }
+        .carousel-track:hover { animation-play-state: paused; }
+
+        #heroProfileCard { transition: opacity 1s ease-in-out; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
     
     <!-- Header -->
-    <header class="w-full px-8 py-6 flex items-center justify-between">
+    <header class="w-full px-8 py-4 flex items-center justify-between">
         <!-- Badge left -->
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/40 bg-dark/40 backdrop-blur-sm">
             <svg class="w-4 h-4 text-primary" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
             </svg>
-            <span class="text-xs font-semibold text-primary tracking-wider uppercase">Conexões Reais</span>
+            <span class="text-xs font-semibold text-primary tracking-wider uppercase">{{ _('connections_badge', lang) }}</span>
         </div>
-        <!-- Logo ou menu pode vir aqui se quiser -->
+        <!-- Language Selector -->
+        <div class="relative z-50">
+            <button id="langBtn" class="flex items-center gap-2 bg-[#2D2D2D] hover:bg-[#3D3D3D] border border-gray-600 text-white px-3 py-1.5 rounded text-sm font-semibold transition-colors">
+                <span id="currentLangFlag" class="text-base">{% if lang == 'en' %}🇺🇸{% else %}🇧🇷{% endif %}</span> 
+                <span id="currentLangText">{{ lang|upper }}</span>
+                <svg class="w-4 h-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            
+            <div id="langDropdown" class="hidden absolute right-0 mt-1 w-40 bg-[#4A4A4A] border border-gray-600 shadow-xl rounded-sm overflow-hidden text-sm text-white flex flex-col">
+                <a href="/set-language/en" class="px-4 py-2.5 hover:bg-[#5A5A5A] border-b border-gray-600/50 transition-colors">ENGLISH</a>
+                <a href="/set-language/pt" class="px-4 py-2.5 hover:bg-[#5A5A5A] transition-colors">PORTUGUÊS</a>
+            </div>
+        </div>
+
+        <script>
+            // Toggle do dropdown de idioma
+            const langBtn = document.getElementById('langBtn');
+            const langDropdown = document.getElementById('langDropdown');
+            
+            langBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                langDropdown.classList.toggle('hidden');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!langBtn.contains(e.target) && !langDropdown.contains(e.target)) {
+                    langDropdown.classList.add('hidden');
+                }
+            });
+        </script>
     </header>
 
     <!-- Main Hero -->
-    <main class="flex-grow flex items-center px-4 md:px-12 lg:px-20 max-w-[1600px] mx-auto w-full">
+    <main class="flex-grow flex items-center px-4 md:px-8 lg:px-12 max-w-[1400px] mx-auto w-full">
         <div class="w-full flex gap-12 lg:gap-20">
             
             <!-- Left Column: Copy & Actions -->
             <div class="w-full lg:w-3/5 flex flex-col justify-center space-y-8 z-10 pt-10">
                 <!-- Headline -->
-                <h1 class="text-5xl md:text-6xl lg:text-[75px] font-extrabold leading-[1.05] tracking-tight">
-                    <span class="text-white drop-shadow-lg">Você não está</span><br/>
-                    <span class="text-white drop-shadow-lg">aqui por acaso...</span><br/>
-                    <span class="text-primary drop-shadow-[0_2px_10px_rgba(252,163,17,0.3)]">alguém está te</span><br/>
-                    <span class="text-primary drop-shadow-[0_2px_10px_rgba(252,163,17,0.3)]">esperando.</span>
+                <h1 class="hero-title text-4xl md:text-5xl lg:text-[65px] font-extrabold leading-[1.05] tracking-tight">
+                    <span class="text-white drop-shadow-lg">{{ _('hero_title_1', lang) }}</span><br/>
+                    <span class="text-white drop-shadow-lg">{{ _('hero_title_2', lang) }}</span><br/>
+                    <span class="text-primary drop-shadow-[0_2px_10px_rgba(252,163,17,0.3)]">{{ _('hero_title_3', lang) }}</span><br/>
+                    <span class="text-primary drop-shadow-[0_2px_10px_rgba(252,163,17,0.3)]">{{ _('hero_title_4', lang) }}</span>
                 </h1>
 
                 <!-- Subheadline -->
                 <p class="text-gray-300 text-lg md:text-xl max-w-xl leading-relaxed">
-                    Do sertão ao litoral, encontre alguém que entenda sua história.
-                    Conexões reais entre pessoas nordestinas.
+                    {{ _('hero_subtitle', lang) }}
                 </p>
 
                 <!-- CTA Buttons -->
                 <div class="flex flex-col sm:flex-row gap-4 pt-2">
                     <!-- Btn Esquerda (Primário) -->
-                    <a href="/cadastro" class="inline-flex items-center justify-center gap-3 bg-primary hover:bg-[#E5910A] text-dark font-bold text-lg px-8 py-4.5 min-h-[70px] rounded-2xl w-full sm:w-[280px] shadow-[0_4px_20px_rgba(252,163,17,0.4)] transition-all transform hover:-translate-y-1">
+                    <a href="/cadastro" class="cta-btn inline-flex items-center justify-center gap-3 bg-primary hover:bg-[#E5910A] text-dark font-bold text-lg px-8 py-4.5 min-h-[70px] rounded-2xl w-full sm:w-[280px] shadow-[0_4px_20px_rgba(252,163,17,0.4)] transition-all transform hover:-translate-y-1 text-center leading-tight">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M17.5 19C15.6 20.3 13.5 21 12 21C7 21 4 16 4 12C4 7 12 2 12 2C12 2 20 7 20 12C20 14.5 19.3 16.6 17.5 19Z"/>
                             <path d="M12 17C10.5 17 9.5 15.5 9.5 14C9.5 12 12 9 12 9C12 9 14.5 12 14.5 14C14.5 15.5 13.5 17 12 17Z"/>
                         </svg>
-                        <span>Quero Encontrar<br/>Alguém</span>
+                        <span>{{ _('cta_find', lang) }}</span>
                     </a>
                     
-                    <!-- Btn Direita (Destaque) -->
-                    <a href="/explorar" class="inline-flex items-center justify-center gap-3 bg-dark/60 backdrop-blur-md border border-gray-600 hover:border-primary text-gray-200 hover:text-primary font-bold text-lg px-8 py-4.5 min-h-[70px] rounded-2xl w-full sm:w-[280px] transition-all transform hover:-translate-y-1">
+                    <!-- Btn Direita (Login/Cadastro) -->
+                    <a href="/login" class="cta-btn inline-flex items-center justify-center gap-3 bg-dark/60 backdrop-blur-md border border-gray-600 hover:border-primary text-gray-200 hover:text-primary font-bold text-lg px-8 py-4.5 min-h-[70px] rounded-2xl w-full sm:w-[280px] transition-all transform hover:-translate-y-1 text-center leading-tight">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
                         </svg>
-                        <span>Quero Aparecer em<br/>Destaque</span>
+                        <span>{{ _('cta_featured', lang) }}</span>
                     </a>
                 </div>
 
                 <!-- Formulário de Busca Rápida -->
                 <div class="pt-6 w-full max-w-2xl">
                     <p class="text-sm text-gray-400 mb-3 flex items-center gap-2">
-                        <span>👩🏽‍🌾</span> Encontre pessoas do seu sertão
+                        <span>👩🏽‍🌾</span> {{ _('search_sertao', lang) }}
                     </p>
-                    <div class="glass-panel p-2 rounded-2xl flex flex-col md:flex-row gap-2 border border-white/10 relative z-20">
+                    <div class="search-bar glass-panel p-2 rounded-2xl flex flex-col md:flex-row gap-2 border border-white/10 relative z-20">
                         <div class="flex-1 px-4 py-2 flex relative">
                             <select id="estadoHero" class="w-full bg-transparent text-white outline-none appearance-none cursor-pointer">
-                                <option value="" class="text-black">📍 Estado</option>
+                                <option value="" class="text-black">{{ _('search_state', lang) }}</option>
                             </select>
                             <svg class="w-4 h-4 text-gray-400 absolute right-4 top-3 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </div>
@@ -128,14 +213,14 @@
                         
                         <div class="flex-1 px-4 py-2 flex relative">
                             <select id="cidadeHero" disabled class="w-full bg-transparent text-gray-400 outline-none appearance-none cursor-pointer">
-                                <option value="" class="text-black">Cidade (opcional)</option>
+                                <option value="" class="text-black">{{ _('search_city', lang) }}</option>
                             </select>
                             <svg class="w-4 h-4 text-gray-400 absolute right-4 top-3 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </div>
                         
                         <button class="bg-primary hover:bg-[#E5910A] text-dark font-bold px-8 py-3 rounded-xl flex items-center justify-center gap-2 transition-colors">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                            Buscar
+                            {{ _('search_btn', lang) }}
                         </button>
                     </div>
                 </div>
@@ -148,7 +233,7 @@
                         </svg>
                     </div>
                     <p class="text-gray-300 text-sm leading-relaxed">
-                        <span class="text-primary font-semibold">Destaque seu perfil</span> e seja visto primeiro por quem também está procurando alguém como você.
+                        <span class="text-primary font-semibold">{{ _('banner_featured', lang) }}</span> {{ _('banner_text', lang) }}
                     </p>
                 </div>
             </div>
@@ -156,7 +241,7 @@
             <!-- Right Column: Card Preview -->
             <div class="hidden lg:flex w-2/5 justify-end relative items-center pointer-events-none z-10 pl-10 pt-10">
                 <!-- Main Card Replica from Screenshot -->
-                <div class="relative w-[480px] h-[640px] rounded-3xl primary-border-glow overflow-hidden bg-cover bg-center shadow-2xl" 
+                <div id="heroProfileCard" class="profile-card-home relative w-[380px] h-[520px] rounded-3xl primary-border-glow overflow-hidden bg-cover bg-center shadow-2xl" 
                      style="background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&fit=crop');">
                     
                     <!-- Overlay shadow for text -->
@@ -164,7 +249,7 @@
 
                     <!-- Top Left Badge -->
                     <div class="absolute top-6 left-6 bg-dark/80 backdrop-blur-md rounded-full px-5 py-2">
-                        <span class="text-primary font-semibold tracking-wide">Juliana Pires</span>
+                        <span id="heroCardName" class="text-primary font-semibold tracking-wide">Juliana Pires</span>
                     </div>
 
                     <!-- Pagination right -->
@@ -179,10 +264,10 @@
 
                     <!-- Navigation arrows -->
                     <div class="absolute inset-x-4 top-1/2 -translate-y-1/2 flex justify-between">
-                        <div class="w-10 h-10 rounded-full bg-darker/60 backdrop-blur border border-white/10 flex items-center justify-center">
+                        <div class="w-10 h-10 rounded-full bg-darker/60 backdrop-blur border border-white/10 flex items-center justify-center pointer-events-auto">
                             <svg class="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                         </div>
-                        <div class="w-10 h-10 rounded-full bg-darker/60 backdrop-blur border border-white/10 flex items-center justify-center mr-8">
+                        <div class="w-10 h-10 rounded-full bg-darker/60 backdrop-blur border border-white/10 flex items-center justify-center mr-8 pointer-events-auto">
                             <svg class="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                         </div>
                     </div>
@@ -194,7 +279,7 @@
                                 <span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse shadow-[0_0_8px_#22c55e]"></span>
                                 <span class="text-xs font-bold tracking-widest text-[#E2E8F0]">ONLINE AGORA</span>
                             </div>
-                            <p class="text-gray-400 text-sm mt-1">Fortaleza, CE • 237 pessoas perto de você</p>
+                            <p id="heroCardInfo" class="text-gray-400 text-sm mt-1">Fortaleza, CE • 237 pessoas perto de você</p>
                         </div>
                     </div>
                 </div>
@@ -203,6 +288,369 @@
             
         </div>
     </main>
+
+    <!-- Seção Perfis Online -->
+    <section class="section-py w-full px-4 md:px-8 lg:px-12 max-w-[1400px] mx-auto py-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+            <div>
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-3">{{ _('online_now', lang) }}</h2>
+                <p class="text-gray-400 text-lg max-w-2xl">{{ _('online_desc', lang) }}</p>
+            </div>
+            <a href="/cadastro" class="inline-flex items-center justify-center gap-2 bg-primary hover:bg-[#E5910A] text-dark font-bold px-6 py-3 rounded-xl transition-all flex-shrink-0">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                {{ _('appear_free', lang) }}
+            </a>
+        </div>
+        <div class="carousel-container">
+            <div class="carousel-track">
+                <!-- Card 1 -->
+                <div class="relative min-w-[280px] h-[380px] rounded-2xl overflow-hidden group cursor-pointer border border-white/5 hover:border-primary/50 transition-all">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&h=600&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Juliana Pires">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darker/95 via-darker/40 to-transparent"></div>
+                    <div class="absolute top-4 left-4 bg-dark/80 backdrop-blur-md rounded-full px-3 py-1 flex items-center gap-2 border border-white/5">
+                        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                        <span class="text-xs font-semibold text-white tracking-wide">Online</span>
+                    </div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <h3 class="text-xl font-bold text-white mb-1">Juliana Pires, 27</h3>
+                        <p class="text-gray-300 text-sm flex items-center gap-1 mb-3">
+                            <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            Fortaleza, CE
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-primary/20 text-primary px-2.5 py-1 rounded-md font-medium">🧘‍♀️ Yoga</span>
+                            <span class="text-xs bg-primary/20 text-primary px-2.5 py-1 rounded-md font-medium">🌿 Natureza</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="relative min-w-[280px] h-[380px] rounded-2xl overflow-hidden group cursor-pointer border border-white/5 hover:border-primary/50 transition-all">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&h=600&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Ana Silva">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darker/95 via-darker/40 to-transparent"></div>
+                    <div class="absolute top-4 left-4 bg-dark/80 backdrop-blur-md rounded-full px-3 py-1 flex items-center gap-2 border border-white/5">
+                        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                        <span class="text-xs font-semibold text-white tracking-wide">Online</span>
+                    </div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <h3 class="text-xl font-bold text-white mb-1">Ana Silva, 24</h3>
+                        <p class="text-gray-300 text-sm flex items-center gap-1 mb-3">
+                            <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            São Paulo, SP
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-primary/20 text-primary px-2.5 py-1 rounded-md font-medium">🎵 Música</span>
+                            <span class="text-xs bg-primary/20 text-primary px-2.5 py-1 rounded-md font-medium">✈️ Viagens</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="relative min-w-[280px] h-[380px] rounded-2xl overflow-hidden group cursor-pointer border border-white/5 hover:border-primary/50 transition-all">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500&h=600&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Lucas Mendes">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darker/95 via-darker/40 to-transparent"></div>
+                    <div class="absolute top-4 left-4 bg-dark/80 backdrop-blur-md rounded-full px-3 py-1 flex items-center gap-2 border border-white/5">
+                        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                        <span class="text-xs font-semibold text-white tracking-wide">Online</span>
+                    </div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <h3 class="text-xl font-bold text-white mb-1">Lucas Mendes, 28</h3>
+                        <p class="text-gray-300 text-sm flex items-center gap-1 mb-3">
+                            <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            Rio de Janeiro, RJ
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-primary/20 text-primary px-2.5 py-1 rounded-md font-medium">🎮 Games</span>
+                            <span class="text-xs bg-primary/20 text-primary px-2.5 py-1 rounded-md font-medium">⚽ Esportes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="relative min-w-[280px] h-[380px] rounded-2xl overflow-hidden group cursor-pointer border border-white/5 hover:border-primary/50 transition-all">
+                    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500&h=600&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Carla Rocha">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darker/95 via-darker/40 to-transparent"></div>
+                    <div class="absolute top-4 left-4 bg-dark/80 backdrop-blur-md rounded-full px-3 py-1 flex items-center gap-2 border border-white/5">
+                        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                        <span class="text-xs font-semibold text-white tracking-wide">Online</span>
+                    </div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <h3 class="text-xl font-bold text-white mb-1">Carla Rocha, 31</h3>
+                        <p class="text-gray-300 text-sm flex items-center gap-1 mb-3">
+                            <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            Belo Horizonte, MG
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-primary/20 text-primary px-2.5 py-1 rounded-md font-medium">📖 Leitura</span>
+                            <span class="text-xs bg-primary/20 text-primary px-2.5 py-1 rounded-md font-medium">🧘‍♀️ Yoga</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Duplicar cards para o efeito infinito (loop) -->
+                <div class="relative min-w-[280px] h-[380px] rounded-2xl overflow-hidden group cursor-pointer border border-white/5 hover:border-primary/50 transition-all">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&h=600&fit=crop" class="absolute inset-0 w-full h-full object-cover" alt="Juliana Pires">
+                </div>
+                <div class="relative min-w-[280px] h-[380px] rounded-2xl overflow-hidden group cursor-pointer border border-white/5 hover:border-primary/50 transition-all">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&h=600&fit=crop" class="absolute inset-0 w-full h-full object-cover" alt="Ana Silva">
+                </div>
+                <div class="relative min-w-[280px] h-[380px] rounded-2xl overflow-hidden group cursor-pointer border border-white/5 hover:border-primary/50 transition-all">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500&h=600&fit=crop" class="absolute inset-0 w-full h-full object-cover" alt="Lucas Mendes">
+                </div>
+                <div class="relative min-w-[280px] h-[380px] rounded-2xl overflow-hidden group cursor-pointer border border-white/5 hover:border-primary/50 transition-all">
+                    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500&h=600&fit=crop" class="absolute inset-0 w-full h-full object-cover" alt="Carla Rocha">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Como Funciona -->
+    <section class="w-full bg-[#0B0F19]/80 py-20 border-y border-white/5 backdrop-blur-md">
+        <div class="px-4 md:px-8 lg:px-12 max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+            <div class="flex flex-col items-center">
+                <h3 class="text-2xl font-extrabold mb-4 text-white">{{ _('create_profile', lang) }}</h3>
+                <p class="text-gray-400 text-[15px] leading-relaxed max-w-sm">{{ _('create_profile_desc', lang) }}</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <h3 class="text-2xl font-extrabold mb-4 text-white">{{ _('be_featured', lang) }}</h3>
+                <p class="text-gray-400 text-[15px] leading-relaxed max-w-sm">{{ _('be_featured_desc', lang) }}</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <h3 class="text-2xl font-extrabold mb-4 text-white">{{ _('connect_real', lang) }}</h3>
+                <p class="text-gray-400 text-[15px] leading-relaxed max-w-sm">{{ _('connect_real_desc', lang) }}</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Depoimentos -->
+    <section class="section-py w-full px-4 md:px-8 lg:px-12 max-w-[1400px] mx-auto py-20 relative">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Depoimento 1 -->
+            <div class="glass-panel p-8 rounded-2xl flex flex-col justify-between border-white/5 shadow-lg">
+                <div>
+                    <div class="flex text-primary mb-5 gap-1">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-gray-300 text-[15px] leading-relaxed mb-6">"Sou daqui mesmo de Aracaju, solteiro, a procura de um relacionamento sério. Gostaria de encontrar uma mulher que queira algo sério assim como eu."</p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-white/5">
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop" alt="Wagner S." class="w-10 h-10 rounded-full object-cover">
+                    <div>
+                        <h4 class="font-bold text-white text-sm">Wagner S.</h4>
+                        <p class="text-xs text-gray-400">Aracaju, SE</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Depoimento 2 -->
+            <div class="glass-panel p-8 rounded-2xl flex flex-col justify-between border-white/5 shadow-lg">
+                <div>
+                    <div class="flex text-primary mb-5 gap-1">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-gray-300 text-[15px] leading-relaxed mb-6">"Alguma solteira de Aracaju querendo um baiano? Moro em Aracaju e procuro um relacionamento. Novo aqui à procura de uma namorada."</p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-white/5">
+                    <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&h=100&fit=crop" alt="Carlos B." class="w-10 h-10 rounded-full object-cover">
+                    <div>
+                        <h4 class="font-bold text-white text-sm">Carlos B.</h4>
+                        <p class="text-xs text-gray-400">Aracaju, SE</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Depoimento 3 -->
+            <div class="glass-panel p-8 rounded-2xl flex flex-col justify-between border-white/5 shadow-lg">
+                <div>
+                    <div class="flex text-primary mb-5 gap-1">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-gray-300 text-[15px] leading-relaxed mb-6">"Sou divorciado em busca de uma mulher que queira algo sério. Moro sozinho, trabalho, e estou pronto para uma nova história."</p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-white/5">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Marcos A." class="w-10 h-10 rounded-full object-cover">
+                    <div>
+                        <h4 class="font-bold text-white text-sm">Marcos A.</h4>
+                        <p class="text-xs text-gray-400">Laranjeiras, SE</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Depoimento 4 -->
+            <div class="glass-panel p-8 rounded-2xl flex flex-col justify-between border-white/5 shadow-lg">
+                <div>
+                    <div class="flex text-primary mb-5 gap-1">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-gray-300 text-[15px] leading-relaxed mb-6">"Tenho 42 anos, sou solteiro, sem filhos, trabalho e sou independente. Moro em Salvador e estou aqui em busca de uma conexão verdadeira."</p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-white/5">
+                    <img src="https://images.unsplash.com/photo-1542327897-4141b6128121?w=100&h=100&fit=crop" alt="Roberto P." class="w-10 h-10 rounded-full object-cover">
+                    <div>
+                        <h4 class="font-bold text-white text-sm">Roberto P.</h4>
+                        <p class="text-xs text-gray-400">Salvador, BA</p>
+                    </div>
+                </div>
+            </div>
+            
+             <!-- Depoimento 5 -->
+            <div class="glass-panel p-8 rounded-2xl flex flex-col justify-between border-white/5 shadow-lg">
+                <div>
+                    <div class="flex text-primary mb-5 gap-1">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-gray-300 text-[15px] leading-relaxed mb-6">"Sou gay 🏳️‍🌈, divorciado há 3 anos, tenho 44 anos e moro em Aracaju. Busco relacionamento sério, procuro alguém especial, educada e carinhosa. Também adoro curtir a noite."</p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-white/5">
+                    <img src="https://images.unsplash.com/photo-1543132220-4bf5292c9e8c?w=100&h=100&fit=crop" alt="Fábio C." class="w-10 h-10 rounded-full object-cover">
+                    <div>
+                        <h4 class="font-bold text-white text-sm">Fábio C.</h4>
+                        <p class="text-xs text-gray-400">Aracaju, SE</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CTA Card -->
+            <div class="border border-white/10 p-8 rounded-2xl flex flex-col justify-center items-center text-center bg-darker/40">
+                <div class="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mb-4">
+                    <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/></svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Sua vez de tentar</h3>
+                <p class="text-gray-400 text-sm mb-6">Muitas histórias já começaram aqui. O próximo match pode ser o seu.</p>
+                <a href="/cadastro" class="px-6 py-2 bg-primary text-dark font-bold rounded-xl hover:bg-[#E5910A] transition-colors w-full">Criar meu perfil</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Planos (Pricing) -->
+    <section class="section-py w-full px-4 md:px-8 lg:px-12 max-w-[1400px] mx-auto py-20 mb-10">
+        <div class="text-center mb-16">
+            <div class="inline-flex items-center gap-2 border border-primary/30 text-primary px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase mb-6 bg-primary/5">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 2a1 1 0 011 1v1h1a1 1 0 010 2H6v1a1 1 0 01-2 0V6H3a1 1 0 010-2h1V3a1 1 0 011-1zm0 10a1 1 0 011 1v1h1a1 1 0 110 2H6v1a1 1 0 11-2 0v-1H3a1 1 0 110-2h1v-1a1 1 0 011-1zM12 2a1 1 0 01.967.744L14.146 7.2 17.5 9.134a1 1 0 010 1.732l-3.354 1.935-1.18 4.455a1 1 0 01-1.933 0L9.854 12.8l-3.354-1.935a1 1 0 010-1.732l3.354-1.935 1.18-4.455A1 1 0 0112 2z" clip-rule="evenodd"/></svg>
+                {{ _('plans', lang) }}
+            </div>
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">{{ _('plans_title', lang) }}</h2>
+        </div>
+
+        <div class="flex flex-col md:flex-row justify-center items-stretch gap-8 max-w-4xl mx-auto">
+            <div class="glass-panel rounded-3xl p-8 md:p-10 flex-1 border border-white/10 flex flex-col">
+                <h3 class="text-2xl font-bold text-white mb-2">{{ _('plan_basic', lang) }}</h3>
+                <p class="text-gray-400 text-sm mb-6 h-10">{{ _('plan_basic_desc', lang) }}</p>
+                <div class="mb-8">
+                    <span class="text-[50px] font-extrabold text-white leading-none">{{ _('plan_free', lang) }}</span>
+                </div>
+                <a href="/cadastro" class="w-full py-4 rounded-2xl border-2 border-white/10 text-primary font-bold hover:bg-white/5 transition-colors mb-10 text-center uppercase tracking-widest text-xs">{{ _('start_free', lang) }}</a>
+                
+                <div class="mt-auto">
+                    <p class="text-xs text-gray-500 font-bold uppercase tracking-widest mb-4">{{ _('plan_access', lang) }}</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 text-gray-300">
+                            <svg class="w-5 h-5 text-primary/70 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            {{ _('plan_feature_1', lang) }}
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-300">
+                            <svg class="w-5 h-5 text-primary/70 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            {{ _('plan_feature_2', lang) }}
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-300">
+                            <svg class="w-5 h-5 text-primary/70 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            {{ _('plan_feature_3', lang) }}
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-300">
+                            <svg class="w-5 h-5 text-primary/70 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            {{ _('plan_feature_4', lang) }}
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Plano Destaque -->
+            <div class="bg-gradient-to-b from-[#1E293B] to-[#0F172A] rounded-3xl p-8 md:p-10 flex-1 primary-border-glow flex flex-col relative transform md:-translate-y-4 shadow-2xl">
+                <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-dark font-extrabold px-5 py-1.5 rounded-full text-xs tracking-widest flex items-center gap-1 shadow-lg shadow-primary/30">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    {{ _('most_popular', lang) }}
+                </div>
+                
+                <h3 class="text-2xl font-bold text-white mb-2">{{ _('plan_featured', lang) }}</h3>
+                <p class="text-primary/90 text-sm mb-6 h-10">{{ _('plan_featured_desc', lang) }}</p>
+                <div class="mb-8 flex items-baseline gap-1">
+                    <span class="text-xl font-bold text-gray-300">R$</span>
+                    <span class="text-[50px] font-extrabold text-white leading-none">19,90</span>
+                    <span class="text-gray-400">{{ _('per_month', lang) }}</span>
+                </div>
+                <a href="/pagamento" class="w-full py-4 rounded-2xl bg-primary hover:bg-[#E5910A] text-dark font-extrabold transition-colors mb-10 text-center shadow-[0_4px_14px_rgba(252,163,17,0.39)] uppercase tracking-widest text-xs">{{ _('be_featured_now', lang) }}</a>
+                
+                <div class="mt-auto">
+                    <p class="text-xs text-gray-500 font-bold uppercase tracking-widest mb-4">{{ _('plan_access', lang) }}</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 text-white">
+                            <div class="bg-primary/20 p-1 rounded-full text-primary mt-0.5">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            {{ _('everything_basic', lang) }}
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-200">
+                            <div class="bg-primary/20 p-1 rounded-full text-primary mt-0.5">
+                                🎙️
+                            </div>
+                            <span class="text-sm"><strong>{{ _('match_voice', lang) }}</strong> {{ _('match_voice_desc', lang) }}</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-200">
+                            <div class="bg-primary/20 p-1 rounded-full text-primary mt-0.5">
+                                🙈
+                            </div>
+                            <span class="text-sm"><strong>{{ _('match_blind', lang) }}</strong> {{ _('match_blind_desc', lang) }}</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-200">
+                            <div class="bg-primary/20 p-1 rounded-full text-primary mt-0.5">
+                                🤝
+                            </div>
+                            <span class="text-sm"><strong>{{ _('match_double', lang) }}</strong> {{ _('match_double_desc', lang) }}</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-200">
+                            <div class="bg-primary/20 p-1 rounded-full text-primary mt-0.5">
+                                🚨
+                            </div>
+                            <span class="text-sm"><strong>{{ _('sos_button', lang) }}</strong> {{ _('sos_button_desc', lang) }}</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-200">
+                            <div class="bg-primary/20 p-1 rounded-full text-primary mt-0.5">
+                                ⭐
+                            </div>
+                            <span class="text-sm"><strong>{{ _('trust_score', lang) }}</strong> {{ _('trust_score_desc', lang) }}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <p class="text-center text-sm text-gray-500 mt-12">Sem taxa de adesão • Cancele quando quiser • Pagamento 100% seguro</p>
+    </section>
+
+    <!-- Footer Simples para finalizar a página -->
+    <footer class="w-full border-t border-white/5 py-8 text-center text-gray-500 text-sm">
+        <p>{{ _('footer_rights', lang) }}</p>
+    </footer>
 
     <!-- Script de Integração com a API Python do IBGE -->
     <script>
@@ -250,6 +698,35 @@
                 console.error("Modo Visual sem backend ativo ou Erro no Fetch.");
             }
         });
+    </script>
+    <script>
+        // Rotação do Card da Hero (1 minuto cada)
+        const heroCardData = [
+            { name: "Juliana Pires", info: "Fortaleza, CE • 237 pessoas perto de você", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&fit=crop" },
+            { name: "Ana Silva", info: "São Paulo, SP • 842 pessoas perto de você", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=600&fit=crop" },
+            { name: "Lucas Mendes", info: "Rio de Janeiro, RJ • 512 pessoas perto de você", img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=600&fit=crop" },
+            { name: "Carla Rocha", info: "Belo Horizonte, MG • 195 pessoas perto de você", img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=600&fit=crop" }
+        ];
+
+        let currentHeroIdx = 0;
+        const heroCard = document.getElementById('heroProfileCard');
+        const heroName = document.getElementById('heroCardName');
+        const heroInfo = document.getElementById('heroCardInfo');
+
+        function rotateHeroCard() {
+            currentHeroIdx = (currentHeroIdx + 1) % heroCardData.length;
+            const data = heroCardData[currentHeroIdx];
+            
+            heroCard.classList.add('opacity-0');
+            setTimeout(() => {
+                heroCard.style.backgroundImage = `url('${data.img}')`;
+                heroName.innerText = data.name;
+                heroInfo.innerText = data.info;
+                heroCard.classList.remove('opacity-0');
+            }, 1000);
+        }
+
+        setInterval(rotateHeroCard, 60000); // 1 minuto
     </script>
 </body>
 </html>

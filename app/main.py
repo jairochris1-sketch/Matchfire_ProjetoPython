@@ -1,79 +1,58 @@
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
-from app.services.ibge_service import IBGEService
+import os
+
+# Configurações do App
+from app.config import settings
+
+# Conexão Banco de Dados
+from app.database import engine, Base
+# Importar todos os modelos aqui para que o SQLAlchemy os conheça antes de criar as tabelas
+from app.models import user, like, message, report
+
+# Rotas
+from app.routes import web, api
+from app.i18n import translate
+
+# Cria as tabelas no SQLite se não existirem
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
-    title="Matchfire API",
-    description="API do Matchfire feita em FastAPI + Pydantic com Integração IBGE",
+    title=settings.app_name,
+    description="Plataforma de Relacionamentos do Nordeste",
     version="1.0.0"
 )
 
-# Configurar o CORS para permitir que o React (Vite) no frontend comunique com o backend
+# Adicionar função de tradução ao Jinja2 através do roteador web (onde os templates são definidos)
+web.templates.env.globals["_"] = translate
+
+@app.middleware("http")
+async def add_lang_to_request(request: Request, call_next):
+    # Detectar idioma do cookie ou query, default 'pt'
+    lang = request.cookies.get("lang", "pt")
+    request.state.lang = lang
+    response = await call_next(request)
+    return response
+
+# Context processor para injetar o idioma atual em todos os templates
+@web.router.get("/dummy_context", include_in_schema=False) # Apenas para registro interno se necessário
+def dummy(): pass
+
+# Configurar o CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Em produção, adicionar os domínios reais (ex: ["https://api.meusite.com"])
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-import os
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# Configurar pastas estáticas (imagens, css extra)
+# Configurar pastas estáticas (CSS, JS, Imagens)
 app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="static")
 
-# Configuração da engine de SSR do Python (Templates HTML)
-templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
-
-@app.get("/cadastro")
-def tela_cadastro(request: Request):
-    """
-    Entrega a interface gráfica do frontend 100% construída no Back! Nenhuma ligação no Node/Vite necessária!
-    """
-    return templates.TemplateResponse(request=request, name="cadastro.html", context={})
-
-@app.get("/explorar")
-def tela_explorar(request: Request):
-    """
-    Entrega a interface gráfica de swipes estilo Tinder para o Nordeste!
-    """
-    return templates.TemplateResponse(request=request, name="explorar.html", context={})
-
-@app.get("/perfil")
-def tela_perfil(request: Request):
-    """
-    Painel de usuário onde se gerenciam fotos e biografia.
-    """
-    return templates.TemplateResponse(request=request, name="perfil.html", context={})
-
-@app.get("/chat")
-def tela_chat(request: Request):
-    """
-    Ambiente onde usuários se mensageiam.
-    """
-    return templates.TemplateResponse(request=request, name="chat.html", context={})
-
-@app.get("/")
-def read_root(request: Request):
-    """Landing Page principal"""
-    return templates.TemplateResponse(request=request, name="home.html", context={})
-
-@app.get("/api/localidades/estados")
-async def get_estados():
-    """
-    Lista todos os Estados (UFs) obtidos pela API do IBGE.
-    """
-    estados = await IBGEService.get_estados()
-    return estados
-
-@app.get("/api/localidades/estados/{uf}/municipios")
-async def get_municipios(uf: str):
-    """
-    Lista todos os Municípios de um determinado Estado (UF) usando a API do IBGE.
-    Exemplo de uf: CE, PB, RN, PE.
-    """
-    municipios = await IBGEService.get_municipios_por_estado(uf)
-    return municipios
+# Incluir rotas
+app.include_router(web.router)
+app.include_router(api.router)

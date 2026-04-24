@@ -5,191 +5,540 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Explorar - Matchfire 🔥</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        orbitron: ['Orbitron', 'sans-serif'],
-                    },
-                    colors: {
-                        background: '#0D1720',
-                        foreground: '#ffffff',
-                        primary: '#9D6B1C', 
-                        accent: '#2DD4BF',
-                        card: 'rgba(20, 30, 45, 0.85)',
-                    }
+                    fontFamily: { sans: ['Inter','sans-serif'], orbitron: ['Orbitron','sans-serif'] },
+                    colors: { background:'#0D1720', primary:'#F59E0B', card:'rgba(20,30,45,0.9)' }
                 }
             }
         }
     </script>
     <style>
-        body { background-color: #0D1720; color: #ffffff; overflow-x: hidden; }
-        .glass {
-            background: rgba(13, 23, 32, 0.6);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-        .neon-border {
-            border: 1px solid rgba(157, 107, 28, 0.5);
-            box-shadow: 0 0 15px rgba(157, 107, 28, 0.3);
-        }
-        /* Swipe Animations */
-        .swipe-card {
-            transition: transform 0.4s ease-out, opacity 0.4s ease-out;
-            will-change: transform;
-        }
-        .swipe-left { transform: translateX(-150%) rotate(-15deg); opacity: 0; pointer-events: none;}
-        .swipe-right { transform: translateX(150%) rotate(15deg); opacity: 0; pointer-events: none;}
+        body { background-color:#0D1720; color:#fff; overflow-x:hidden; font-family:'Inter',sans-serif; }
+        .glass { background:rgba(13,23,32,0.7); backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,0.07); }
+        .swipe-card { transition:transform 0.4s ease-out, opacity 0.4s ease-out; will-change:transform; }
+        .swipe-left  { transform:translateX(-150%) rotate(-15deg); opacity:0; pointer-events:none; }
+        .swipe-right { transform:translateX(150%)  rotate(15deg);  opacity:0; pointer-events:none; }
+        .filter-panel { transition: transform 0.35s ease, opacity 0.35s ease; }
+        .filter-panel.hidden-panel { transform:translateX(100%); opacity:0; pointer-events:none; }
+        input[type=range] { accent-color:#F59E0B; }
+        #gridView { display:none; }
+        .grid-card { transition:transform 0.2s, box-shadow 0.2s; }
+        .grid-card:hover { transform:translateY(-4px); box-shadow:0 8px 30px rgba(245,158,11,0.15); }
+        @media (max-height:750px) { #cardDeck { height:360px !important; max-width:260px !important; } }
     </style>
 </head>
 <body class="min-h-screen flex flex-col h-screen">
 
-    <!-- Top Navigation Híbrida -->
-    <nav class="glass w-full z-10 px-6 py-4 flex items-center justify-between shadow-md">
-        <a href="/" class="flex items-center gap-2">
-            <span class="font-orbitron font-bold text-xl text-white">MATCH<span class="text-primary">FIRE</span></span>
+<!-- Nav -->
+<nav class="glass w-full z-10 px-5 py-3 flex items-center justify-between shadow-md flex-shrink-0">
+    <a href="/" class="font-orbitron font-bold text-lg">MATCH<span class="text-primary">FIRE</span></a>
+    <div class="flex gap-2 items-center">
+        {% if not user.is_premium %}
+        <a href="/assinar" class="bg-gradient-to-r from-amber-400 to-orange-500 text-black px-4 py-1.5 rounded-xl text-xs font-black uppercase tracking-tighter hover:scale-105 transition shadow-lg shadow-orange-500/20 animate-pulse flex items-center gap-1.5">
+            <span>💎</span> SEJA PREMIUM
         </a>
-        <div class="flex gap-4">
-            <button class="bg-card px-4 py-2 rounded-xl text-sm font-semibold border border-primary/30 text-primary">Filtros (IBGE)</button>
-            <a href="/cadastro" class="bg-primary/20 p-2 rounded-full border border-primary/50 text-primary">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                  <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
-                </svg>
-            </a>
-        </div>
-    </nav>
-
-    <!-- Swipe Deck Container -->
-    <main class="flex-grow flex items-center justify-center p-4 relative overflow-hidden">
+        {% endif %}
         
-        <!-- Cartão Vazio (Quando acaba os perfis) -->
-        <div id="noMoreCards" class="absolute inset-0 flex flex-col items-center justify-center opacity-0 transition-opacity duration-500 z-0">
-            <span class="text-6xl mb-4">🏜️</span>
-            <h2 class="font-orbitron text-2xl font-bold text-white mb-2">Acabou a Lenha!</h2>
-            <p class="text-gray-400 text-center max-w-sm">Não há mais perfis na sua região IBGE. Amplie a distância nos filtros.</p>
-        </div>
-
-        <!-- Renderizar Cartões Stackados -->
-        <div id="cardDeck" class="relative w-full max-w-sm h-[600px] z-10">
-            <!-- Cards will be populated by Python/JS -->
-        </div>
-
-    </main>
-
-    <!-- Botões Inferiores -->
-    <div class="fixed bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-6 z-20">
-        <button onclick="handlePreAction('pass')" class="w-16 h-16 rounded-full glass border border-red-500/30 flex items-center justify-center text-red-500 hover:bg-red-500/20 hover:scale-110 transition-all shadow-[0_0_15px_rgba(239,68,68,0.2)]">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        <button id="btnToggleView" onclick="toggleView()" title="Alternar modo" class="bg-white/5 border border-white/10 p-2 rounded-xl text-gray-300 hover:text-primary hover:border-primary/40 transition">
+            <svg id="iconCards" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+            <svg id="iconGrid" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
         </button>
-        <button class="w-12 h-12 rounded-full glass border border-blue-400/30 flex items-center justify-center text-blue-400 hover:bg-blue-400/20 hover:scale-110 transition-all">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" /></svg>
-        </button>
-        <button onclick="handlePreAction('like')" class="w-16 h-16 rounded-full glass neon-border flex items-center justify-center text-primary hover:bg-primary/20 hover:scale-110 transition-all shadow-[0_0_20px_rgba(157,107,28,0.4)]">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" /></svg>
-        </button>
+        <a href="/quem-me-curtiu" class="relative bg-white/5 border border-primary/30 text-primary px-3 py-1.5 rounded-xl text-sm font-semibold flex items-center gap-1.5 hover:bg-primary/10 transition">
+            ❤️ <span>Curtidas</span>
+            <span id="likesBadge" class="hidden absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">!</span>
+        </a>
+
+        <a href="/matches" class="bg-white/5 border border-white/10 px-3 py-1.5 rounded-xl text-sm font-semibold text-white hover:bg-white/10 transition flex items-center gap-1.5">
+            💬 <span>Conversas</span>
+        </a>
+
+        <button id="btnFiltros" class="bg-white/5 border border-white/10 px-3 py-1.5 rounded-xl text-sm font-semibold text-white hover:bg-white/10 transition flex items-center gap-1.5">⚙️ Filtros</button>
+        <a href="/bloqueados" title="Usuários Bloqueados" class="bg-white/5 border border-white/10 p-2 rounded-xl text-gray-400 hover:text-red-400 transition">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
+        </a>
+        <a href="/suporte" title="Suporte" class="bg-white/5 border border-white/10 p-2 rounded-xl text-gray-400 hover:text-primary transition">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </a>
+        <a href="/perfil" class="bg-primary/20 p-2 rounded-full border border-primary/40 text-primary hover:bg-primary/30 transition">
+            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
+        </a>
+    </div>
+</nav>
+
+<!-- Swipe Area -->
+<main class="flex-grow flex items-center justify-center p-4 relative overflow-hidden">
+    <!-- Sem perfis -->
+    <div id="noMoreCards" class="absolute inset-0 flex flex-col items-center justify-center opacity-0 transition-opacity duration-500 z-0">
+        <span class="text-6xl mb-4">🏜️</span>
+        <h2 class="font-orbitron text-2xl font-bold mb-2">Sem mais perfis!</h2>
+        <p class="text-gray-400 text-center max-w-sm">Tente ampliar seus filtros para encontrar mais pessoas.</p>
+        <button onclick="carregarPerfis()" class="mt-6 bg-primary text-black font-bold px-6 py-2.5 rounded-xl hover:opacity-90 transition">🔄 Recarregar</button>
     </div>
 
-    <!-- Modais de Match -->
-    <div id="matchModal" class="fixed inset-0 bg-background/95 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
-        <div class="text-center p-8">
-            <h1 class="font-orbitron font-900 text-5xl text-primary mb-4 drop-shadow-[0_0_15px_rgba(157,107,28,1)]">MATCH 🔥</h1>
-            <p class="text-xl text-white mb-8">Essa fogueira deu liga!</p>
-            <div class="flex gap-4">
-                <button onclick="closeMatch()" class="bg-card border border-primary/50 text-white px-8 py-3 rounded-xl hover:bg-white/5 transition">Continuar Swipando</button>
-                <button onclick="closeMatch()" class="bg-primary text-black font-bold px-8 py-3 rounded-xl neon-border hover:opacity-90 transition">Mandar Mensagem</button>
+    <!-- Loading -->
+    <div id="loadingState" class="absolute inset-0 flex items-center justify-center z-20">
+        <div class="text-center">
+            <div class="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
+            <p class="text-gray-400 text-sm">Buscando perfis...</p>
+        </div>
+    </div>
+
+    <!-- Card Deck -->
+    <div id="cardDeck" class="relative w-full max-w-[300px] h-[460px] z-10"></div>
+
+    <!-- Grid View (modo lista) - 3 Colunas como solicitado -->
+    <div id="gridView" class="w-full max-w-5xl h-full overflow-y-auto px-2 py-1 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 content-start">
+    </div>
+</main>
+
+<!-- Botões de ação (só aparecem no modo cards) -->
+<div id="actionBtns" class="fixed bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-4 z-20">
+    <button onclick="handleAction('pass')" class="w-14 h-14 rounded-full glass border border-red-500/30 flex items-center justify-center text-red-500 hover:bg-red-500/20 hover:scale-110 transition-all shadow-lg">
+        <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <button onclick="handleAction('super_like')" class="w-12 h-12 rounded-full glass border border-blue-400/40 flex items-center justify-center text-blue-400 hover:bg-blue-400/20 hover:scale-110 transition-all shadow-lg" title="Super Like">
+        <svg class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+    </button>
+    <button onclick="handleAction('like')" class="w-14 h-14 rounded-full glass border border-primary/40 flex items-center justify-center text-primary hover:bg-primary/20 hover:scale-110 transition-all shadow-[0_0_20px_rgba(245,158,11,0.3)]">
+        <svg class="h-7 w-7" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/></svg>
+    </button>
+</div>
+
+<!-- Painel de Filtros -->
+<div id="filterPanel" class="filter-panel hidden-panel fixed top-0 right-0 h-full w-full max-w-sm glass z-50 p-6 overflow-y-auto shadow-2xl">
+    <div class="flex items-center justify-between mb-6">
+        <h2 class="font-orbitron text-lg font-bold">⚙️ Filtros</h2>
+        <button onclick="fecharFiltros()" class="text-gray-400 hover:text-white transition text-2xl leading-none">&times;</button>
+    </div>
+
+    <!-- Gênero de interesse -->
+    <div class="mb-6">
+        <label class="block text-sm font-semibold text-gray-300 mb-3">Quero encontrar</label>
+        <div class="grid grid-cols-3 gap-2">
+            <button onclick="selectGender('H')" data-g="H" class="gender-btn py-2 rounded-xl border border-white/10 text-sm font-medium hover:border-primary/50 transition">👨 Homens</button>
+            <button onclick="selectGender('M')" data-g="M" class="gender-btn py-2 rounded-xl border border-white/10 text-sm font-medium hover:border-primary/50 transition">👩 Mulheres</button>
+            <button onclick="selectGender('T')" data-g="T" class="gender-btn py-2 rounded-xl border border-white/10 text-sm font-medium hover:border-primary/50 transition">💫 Todos</button>
+        </div>
+    </div>
+
+    <!-- Faixa Etária -->
+    <div class="mb-6">
+        <label class="block text-sm font-semibold text-gray-300 mb-3">Faixa etária: <span id="labelIdade" class="text-primary">18 – 50</span></label>
+        <div class="flex flex-col gap-3">
+            <div>
+                <p class="text-xs text-gray-400 mb-1">Mínima</p>
+                <input id="ageMin" type="range" min="18" max="70" value="18" class="w-full" oninput="updateAgeLabel()">
+            </div>
+            <div>
+                <p class="text-xs text-gray-400 mb-1">Máxima</p>
+                <input id="ageMax" type="range" min="18" max="70" value="50" class="w-full" oninput="updateAgeLabel()">
             </div>
         </div>
     </div>
 
-    <script>
-        // Fake Mock Data (simulating Python response)
-        const perfisMocados = [
-            { id: 1, name: "Lucas", age: 24, location: "Aracaju - SE", profissao: "Engenheiro(a)", bio: "Amo a praia, viajar nos finais de semana e comer aquele cuscuz! 🔥", photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500&h=700&fit=crop" },
-            { id: 2, name: "Maria", age: 27, location: "Maceió - AL", profissao: "Advogada", bio: "Fã de um bom forró, amo dogs e vinho. Vamos bater papo?!", photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&h=700&fit=crop" },
-            { id: 3, name: "João", age: 29, location: "Salvador - BA", profissao: "Autônomo", bio: "A vida é muito curta pra não rir.", photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&h=700&fit=crop" }
-        ];
+    <!-- Localização -->
+    <div class="mb-6">
+        <label class="block text-sm font-semibold text-gray-300 mb-3">Localização</label>
+        <select id="filtroEstado" class="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white mb-2 focus:outline-none focus:border-primary/50" onchange="carregarCidadesFiltro()">
+            <option value="">🗺️ Todos os estados</option>
+        </select>
+        <select id="filtroCidade" class="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-primary/50">
+            <option value="">🏙️ Todas as cidades</option>
+        </select>
+    </div>
 
-        const deck = document.getElementById('cardDeck');
-        
-        function renderCards() {
-            deck.innerHTML = '';
-            // Render on reverse to stack properly visually
-            [...perfisMocados].reverse().forEach((p, index) => {
-                const card = document.createElement('div');
-                card.className = `swipe-card absolute inset-0 w-full rounded-3xl overflow-hidden glass border border-white/10 shadow-xl flex flex-col justify-end bg-cover bg-center`;
-                card.style.backgroundImage = `url('${p.photo}')`;
-                card.style.zIndex = perfisMocados.length - index;
-                // Add slight vertical offset for visual stacking
-                const visualIndex = perfisMocados.length - 1 - index;
-                card.style.transform = `scale(${1 - visualIndex * 0.03}) translateY(-${visualIndex * 15}px)`;
-                
-                card.innerHTML = `
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
-                    <div class="relative p-6 z-10 w-full">
-                        <div class="inline-flex py-1 px-3 bg-primary/20 border border-primary/30 rounded-full text-xs font-semibold text-primary mb-3 backdrop-blur-md">
-                            ${p.profissao}
-                        </div>
-                        <h2 class="text-3xl font-bold text-white mb-1 drop-shadow-lg">${p.name}, ${p.age}</h2>
-                        <div class="flex items-center text-gray-300 text-sm mb-3">
-                            <svg class="w-4 h-4 mr-1 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
-                            ${p.location}
-                        </div>
-                        <p class="text-gray-100 text-sm line-clamp-2">${p.bio}</p>
-                    </div>
-                `;
-                deck.appendChild(card);
-            });
+    <!-- Distância -->
+    <div class="mb-6">
+        <label class="block text-sm font-semibold text-gray-300 mb-3">Raio de distância: <span id="labelDist" class="text-primary">100 km</span></label>
+        <input id="maxDist" type="range" min="5" max="500" step="5" value="100" class="w-full" oninput="document.getElementById('labelDist').textContent = this.value + ' km'">
+        <button onclick="usarLocalizacao()" class="mt-3 w-full text-xs text-primary border border-primary/30 rounded-xl py-2 hover:bg-primary/10 transition flex items-center justify-center gap-2">
+            📍 Usar minha localização
+        </button>
+        <p id="geoStatus" class="text-xs text-gray-500 mt-1 text-center"></p>
+    </div>
+
+    <!-- Altura -->
+    <div class="mb-6">
+        <label class="block text-sm font-semibold text-gray-300 mb-3">Altura: <span id="labelAltura" class="text-primary">qualquer</span></label>
+        <div class="flex gap-3">
+            <div class="flex-1">
+                <p class="text-xs text-gray-400 mb-1">Mínima</p>
+                <input id="heightMin" type="range" min="140" max="210" value="140" step="1" class="w-full" oninput="updateAlturaLabel()">
+            </div>
+            <div class="flex-1">
+                <p class="text-xs text-gray-400 mb-1">Máxima</p>
+                <input id="heightMax" type="range" min="140" max="210" value="210" step="1" class="w-full" oninput="updateAlturaLabel()">
+            </div>
+        </div>
+    </div>
+
+    <!-- Ações -->
+    <div class="flex gap-3 mt-4">
+        <button onclick="limparFiltros()" class="flex-1 py-2.5 rounded-xl border border-white/10 text-sm font-semibold text-gray-300 hover:bg-white/5 transition">Limpar</button>
+        <button onclick="aplicarFiltros()" class="flex-1 py-2.5 rounded-xl bg-primary text-black font-bold text-sm hover:opacity-90 transition">Aplicar</button>
+    </div>
+</div>
+
+<!-- Overlay filtros -->
+<div id="filterOverlay" onclick="fecharFiltros()" class="hidden fixed inset-0 bg-black/60 z-40 backdrop-blur-sm"></div>
+
+<!-- Modal Match -->
+<div id="matchModal" class="fixed inset-0 bg-background/95 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="text-center p-8 max-w-sm">
+        <div class="text-7xl mb-4 animate-bounce">🔥</div>
+        <h1 class="font-orbitron font-black text-5xl text-primary mb-3 drop-shadow-[0_0_15px_rgba(245,158,11,1)]">É UM MATCH!</h1>
+        <p class="text-xl text-white mb-8">Vocês se curtiram mutuamente!</p>
+        <div class="flex gap-3 justify-center">
+            <button onclick="closeMatch()" class="bg-white/10 border border-white/20 text-white px-6 py-3 rounded-xl hover:bg-white/15 transition font-semibold">Continuar</button>
+            <a href="/chat" class="bg-primary text-black font-bold px-6 py-3 rounded-xl hover:opacity-90 transition">💬 Enviar mensagem</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Estado global
+    let perfis = [];
+    let currentIndex = 0;
+    let selectedGender = '{{ user.looking_for or "T" }}';
+    let currentUserEstado = '{{ user.estado or "" }}';
+
+    const filters = {
+        gender: selectedGender,
+        age_min: {{ user.filter_age_min or 18 }},
+        age_max: {{ user.filter_age_max or 50 }},
+        estado: '',
+        cidade: '',
+        max_distance_km: {{ user.filter_max_distance_km or 100 }},
+    };
+
+    // ─── Inicialização ───────────────────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+        initFilterUI();
+        carregarEstadosFiltro();
+        carregarPerfis();
+        carregarBadgeCurtidas();
+    });
+
+    function initFilterUI() {
+        document.getElementById('ageMin').value = filters.age_min;
+        document.getElementById('ageMax').value = filters.age_max;
+        document.getElementById('maxDist').value = filters.max_distance_km;
+        updateAgeLabel();
+        document.getElementById('labelDist').textContent = filters.max_distance_km + ' km';
+        selectGender(filters.gender);
+    }
+
+    // ─── Carregar Perfis da API ───────────────────────────────────────────────
+    async function carregarPerfis() {
+        document.getElementById('loadingState').style.display = 'flex';
+        document.getElementById('cardDeck').innerHTML = '';
+        document.getElementById('noMoreCards').style.opacity = '0';
+
+        const params = new URLSearchParams();
+        if (filters.gender && filters.gender !== 'T') params.set('gender', filters.gender);
+        if (filters.age_min) params.set('age_min', filters.age_min);
+        if (filters.age_max) params.set('age_max', filters.age_max);
+        if (filters.estado) params.set('estado', filters.estado);
+        if (filters.cidade) params.set('cidade', filters.cidade);
+        if (filters.max_distance_km) params.set('max_distance_km', filters.max_distance_km);
+
+        try {
+            const res = await fetch('/api/perfis/recomendados?' + params.toString());
+            if (!res.ok) throw new Error('Erro na API');
+            const data = await res.json();
+            perfis = data.perfis || [];
+        } catch(e) {
+            // fallback mock se não logado
+            perfis = [
+                { id:1, name:'Lucas', age:24, cidade:'Aracaju', estado:'SE', bio:'Amo a praia e o forró! 🔥', profile_photo:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500&h=700&fit=crop', distance_km: null },
+                { id:2, name:'Maria', age:27, cidade:'Maceió',  estado:'AL', bio:'Fã de um bom forró. Vamos bater papo?!', profile_photo:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&h=700&fit=crop', distance_km: 45 },
+                { id:3, name:'João',  age:29, cidade:'Salvador',estado:'BA', bio:'A vida é muito curta pra não rir.', profile_photo:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&h=700&fit=crop', distance_km: 120 },
+            ];
         }
 
-        function handlePreAction(actionType) {
-            const cards = document.querySelectorAll('.swipe-card');
-            if (cards.length === 0) return;
-            
-            const topCard = cards[cards.length - 1]; // last in DOM is top visually
-            
-            if (actionType === 'like') {
-                topCard.classList.add('swipe-right');
-                // Simulate Match randomizer 30% chance logic
-                if (Math.random() > 0.6) {
-                    setTimeout(() => {
-                        document.getElementById('matchModal').classList.remove('opacity-0', 'pointer-events-none');
-                    }, 400);
-                }
-            } else {
-                topCard.classList.add('swipe-left');
-            }
-
-            // Remove card from array and re-render visual scale of remaining
-            setTimeout(() => {
-                topCard.remove();
-                perfisMocados.shift();
-                recomputeStack();
-            }, 300);
-        }
-
-        function recomputeStack() {
-            const cards = document.querySelectorAll('.swipe-card');
-            if (cards.length === 0) {
-                document.getElementById('noMoreCards').style.opacity = '1';
-                return;
-            }
-            // Repos
-            Array.from(cards).forEach((c, index) => {
-                const visualIndex = cards.length - 1 - index;
-                c.style.transform = `scale(${1 - visualIndex * 0.03}) translateY(-${visualIndex * 15}px)`;
-            });
-        }
-
-        function closeMatch() {
-            document.getElementById('matchModal').classList.add('opacity-0', 'pointer-events-none');
-        }
-
-        // Initialize
+        document.getElementById('loadingState').style.display = 'none';
+        currentIndex = 0;
         renderCards();
-    </script>
+    }
+
+    // ─── Renderizar Cards ─────────────────────────────────────────────────────
+    function renderCards() {
+        const deck = document.getElementById('cardDeck');
+        deck.innerHTML = '';
+        if (perfis.length === 0) {
+            document.getElementById('noMoreCards').style.opacity = '1';
+            return;
+        }
+        [...perfis].reverse().forEach((p, idx) => {
+            const card = document.createElement('div');
+            const visualIndex = perfis.length - 1 - idx;
+            card.className = 'swipe-card absolute inset-0 w-full rounded-3xl overflow-hidden glass border border-white/10 shadow-xl flex flex-col justify-end bg-cover bg-center';
+            card.dataset.id = p.id;
+            card.style.backgroundImage = p.profile_photo ? `url('${p.profile_photo}')` : 'linear-gradient(135deg,#1a2a3a,#0d1720)';
+            card.style.zIndex = perfis.length - visualIndex;
+            card.style.transform = `scale(${1 - visualIndex * 0.03}) translateY(-${visualIndex * 15}px)`;
+
+            const distLabel = p.distance_km ? `📍 ${p.distance_km} km` : (p.cidade ? `📍 ${p.cidade}, ${p.estado}` : '');
+            const prioLabel = p.distance_km === null && p.cidade ? (p.cidade === currentUserEstado ? '✅ Mesma cidade' : '') : '';
+
+            card.innerHTML = `
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                <div class="relative p-5 z-10 w-full">
+                    ${p.is_premium ? '<span class="inline-flex items-center gap-1 bg-primary/20 border border-primary/30 rounded-full text-xs font-semibold text-primary px-3 py-1 mb-2 backdrop-blur-md">⭐ Premium</span>' : ''}
+                    <h2 class="text-3xl font-bold text-white mb-0.5 drop-shadow-lg">${p.name}, ${p.age}</h2>
+                    <div class="flex items-center gap-3 text-gray-300 text-sm mb-2">
+                        <span>${distLabel}</span>
+                        ${prioLabel ? `<span class="text-green-400 text-xs">${prioLabel}</span>` : ''}
+                    </div>
+                    ${p.bio ? `<p class="text-gray-100 text-sm line-clamp-2 opacity-90">${p.bio}</p>` : ''}
+                </div>`;
+            deck.appendChild(card);
+        });
+    }
+
+    // ─── Ações de Swipe ───────────────────────────────────────────────────────
+    async function handleAction(type) {
+        const cards = document.querySelectorAll('.swipe-card');
+        if (cards.length === 0) return;
+        const topCard = cards[cards.length - 1];
+        const profileId = parseInt(topCard.dataset.id);
+
+        topCard.classList.add((type === 'like' || type === 'super_like') ? 'swipe-right' : 'swipe-left');
+
+        try {
+            const res = await fetch('/api/acao', {
+                method: 'POST',
+                headers: {'Content-Type':'application/json'},
+                body: JSON.stringify({ liked_id: profileId, action_type: type })
+            });
+            if (res.ok) {
+                const data = await res.json();
+                if (data.is_match) setTimeout(() => document.getElementById('matchModal').classList.remove('opacity-0','pointer-events-none'), 400);
+            }
+        } catch(e) {
+            if (type !== 'pass' && Math.random() > 0.65)
+                setTimeout(() => document.getElementById('matchModal').classList.remove('opacity-0','pointer-events-none'), 400);
+        }
+
+        setTimeout(() => { topCard.remove(); perfis.shift(); recomputeStack(); }, 350);
+    }
+
+    function recomputeStack() {
+        const cards = document.querySelectorAll('.swipe-card');
+        if (cards.length === 0) {
+            document.getElementById('noMoreCards').style.opacity = '1';
+            return;
+        }
+        Array.from(cards).forEach((c, idx) => {
+            const vi = cards.length - 1 - idx;
+            c.style.transform = `scale(${1 - vi * 0.03}) translateY(-${vi * 15}px)`;
+        });
+    }
+
+    function closeMatch() {
+        document.getElementById('matchModal').classList.add('opacity-0','pointer-events-none');
+    }
+
+    // ─── Badge de Curtidas ────────────────────────────────────────────────────
+    async function carregarBadgeCurtidas() {
+        try {
+            const res = await fetch('/api/quem-me-curtiu');
+            if (res.ok) {
+                const data = await res.json();
+                const badge = document.getElementById('likesBadge');
+                if (data.total > 0) {
+                    badge.textContent = data.total > 9 ? '9+' : data.total;
+                    badge.classList.remove('hidden');
+                }
+            }
+        } catch(e) {}
+    }
+
+    // ─── Painel de Filtros ────────────────────────────────────────────────────
+    document.getElementById('btnFiltros').addEventListener('click', () => {
+        document.getElementById('filterPanel').classList.remove('hidden-panel');
+        document.getElementById('filterOverlay').classList.remove('hidden');
+    });
+
+    function fecharFiltros() {
+        document.getElementById('filterPanel').classList.add('hidden-panel');
+        document.getElementById('filterOverlay').classList.add('hidden');
+    }
+
+    function selectGender(g) {
+        selectedGender = g;
+        document.querySelectorAll('.gender-btn').forEach(btn => {
+            btn.classList.toggle('bg-primary/20', btn.dataset.g === g);
+            btn.classList.toggle('border-primary', btn.dataset.g === g);
+            btn.classList.toggle('text-primary', btn.dataset.g === g);
+            btn.classList.toggle('border-white/10', btn.dataset.g !== g);
+        });
+    }
+
+    function updateAgeLabel() {
+        const mn = document.getElementById('ageMin').value;
+        const mx = document.getElementById('ageMax').value;
+        document.getElementById('labelIdade').textContent = mn + ' – ' + mx;
+    }
+
+    async function carregarEstadosFiltro() {
+        try {
+            const res = await fetch('/api/localidades/estados');
+            const data = await res.json();
+            const sel = document.getElementById('filtroEstado');
+            data.forEach(e => {
+                const opt = document.createElement('option');
+                opt.value = e.sigla;
+                opt.textContent = e.nome;
+                sel.appendChild(opt);
+            });
+        } catch(e) {}
+    }
+
+    async function carregarCidadesFiltro() {
+        const uf = document.getElementById('filtroEstado').value;
+        const sel = document.getElementById('filtroCidade');
+        sel.innerHTML = '<option value="">🏙️ Todas as cidades</option>';
+        if (!uf) return;
+        try {
+            const res = await fetch(`/api/localidades/estados/${uf}/municipios`);
+            const data = await res.json();
+            data.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.nome;
+                opt.textContent = c.nome;
+                sel.appendChild(opt);
+            });
+        } catch(e) {}
+    }
+
+    function updateAlturaLabel() {
+        const mn = document.getElementById('heightMin').value;
+        const mx = document.getElementById('heightMax').value;
+        document.getElementById('labelAltura').textContent = mn === '140' && mx === '210' ? 'qualquer' : `${mn}cm – ${mx}cm`;
+    }
+
+    function aplicarFiltros() {
+        filters.gender = selectedGender;
+        filters.age_min = parseInt(document.getElementById('ageMin').value);
+        filters.age_max = parseInt(document.getElementById('ageMax').value);
+        filters.estado = document.getElementById('filtroEstado').value;
+        filters.cidade = document.getElementById('filtroCidade').value;
+        filters.max_distance_km = parseInt(document.getElementById('maxDist').value);
+        filters.height_min = parseInt(document.getElementById('heightMin').value);
+        filters.height_max = parseInt(document.getElementById('heightMax').value);
+
+        fetch('/api/filtros', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({
+                looking_for: filters.gender,
+                filter_age_min: filters.age_min,
+                filter_age_max: filters.age_max,
+                filter_max_distance_km: filters.max_distance_km,
+                filter_height_min: filters.height_min,
+                filter_height_max: filters.height_max,
+            })
+        }).catch(() => {});
+
+        fecharFiltros();
+        carregarPerfis();
+    }
+
+    function limparFiltros() {
+        filters.gender = 'T'; filters.age_min = 18; filters.age_max = 50;
+        filters.estado = ''; filters.cidade = ''; filters.max_distance_km = 100;
+        filters.height_min = 140; filters.height_max = 210;
+        initFilterUI();
+        document.getElementById('filtroEstado').value = '';
+        document.getElementById('filtroCidade').innerHTML = '<option value="">🏙️ Todas as cidades</option>';
+        document.getElementById('heightMin').value = 140;
+        document.getElementById('heightMax').value = 210;
+        updateAlturaLabel();
+    }
+
+    // ─── Toggle Cards / Grid ──────────────────────────────────────────────────
+    let currentMode = '{{ user.view_mode or "cards" }}';
+
+    function toggleView() {
+        currentMode = currentMode === 'cards' ? 'grid' : 'cards';
+        const cardDeck = document.getElementById('cardDeck');
+        const gridView = document.getElementById('gridView');
+        const actionBtns = document.getElementById('actionBtns');
+        const iconCards = document.getElementById('iconCards');
+        const iconGrid = document.getElementById('iconGrid');
+        const noMore = document.getElementById('noMoreCards');
+
+        if (currentMode === 'grid') {
+            cardDeck.style.display = 'none';
+            gridView.style.display = 'grid';
+            actionBtns.style.display = 'none';
+            noMore.style.opacity = '0';
+            iconCards.classList.add('hidden');
+            iconGrid.classList.remove('hidden');
+            renderGrid();
+        } else {
+            cardDeck.style.display = '';
+            gridView.style.display = 'none';
+            actionBtns.style.display = '';
+            iconCards.classList.remove('hidden');
+            iconGrid.classList.add('hidden');
+            renderCards();
+        }
+        fetch('/api/filtros', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({view_mode: currentMode}) }).catch(()=>{});
+    }
+
+    function renderGrid() {
+        const grid = document.getElementById('gridView');
+        grid.innerHTML = '';
+        if (perfis.length === 0) {
+            grid.innerHTML = '<p class="col-span-full text-center text-gray-400 py-10">Nenhum perfil encontrado.</p>';
+            return;
+        }
+        perfis.forEach(p => {
+            const card = document.createElement('div');
+            card.className = 'grid-card glass rounded-xl overflow-hidden border border-white/5 hover:border-primary/40 cursor-pointer flex flex-col items-center text-center';
+            
+            const photo = p.profile_photo 
+                ? `<img src="${p.profile_photo}" class="w-full aspect-square object-cover" alt="${p.name}">` 
+                : `<div class="w-full aspect-square bg-gradient-to-br from-primary/20 to-white/5 flex items-center justify-center text-2xl">👤</div>`;
+            
+            const distText = p.distance_km !== null ? `${p.distance_km < 1 ? 'Menos de 1' : Math.round(p.distance_km)}km` : '--';
+            const onlineStatus = `<span class="text-[9px] text-green-400 font-medium leading-tight">Online Agora</span>`;
+            
+            card.innerHTML = `
+                ${photo}
+                <div class="p-1.5 w-full bg-black/20">
+                    <p class="text-[10px] text-gray-400 leading-none mb-0.5">${distText}</p>
+                    ${onlineStatus}
+                </div>
+            `;
+            
+            card.onclick = () => window.location.href = `/perfil/${p.id}`;
+            grid.appendChild(card);
+        });
+    }
+
+    function usarLocalizacao() {
+        const status = document.getElementById('geoStatus');
+        if (!navigator.geolocation) { status.textContent = 'Geolocalização não suportada.'; return; }
+        status.textContent = '📡 Obtendo localização...';
+        navigator.geolocation.getCurrentPosition(pos => {
+            fetch('/api/localizacao', {
+                method: 'POST',
+                headers: {'Content-Type':'application/json'},
+                body: JSON.stringify({ latitude: pos.coords.latitude, longitude: pos.coords.longitude })
+            }).then(() => {
+                status.textContent = '✅ Localização salva!';
+                status.classList.add('text-green-400');
+            }).catch(() => { status.textContent = '❌ Erro ao salvar.'; });
+        }, () => { status.textContent = '❌ Permissão negada.'; });
+    }
+</script>
 </body>
 </html>
